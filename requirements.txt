@@ -1,0 +1,12 @@
+numpy
+scikit-learn
+datasets
+pytest
+# CPU build locally: pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch
+transformers
+sentencepiece
+accelerate
+pysbd
+gradio
+nbformat

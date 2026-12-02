@@ -1,0 +1,20 @@
+"""MiniCheck (Tang et al., 2024), via its reference package so document chunking
+matches the published LLM-AggreFact numbers.
+
+Install on Kaggle: pip install "minicheck @ git+https://github.com/Liyan06/MiniCheck.git@main"
+"""
+import numpy as np
+
+
+class MiniCheckScorer:
+    batch_size = 256  # the package chunks documents and batches internally
+    # Choices from the package: roberta-large, deberta-v3-large, flan-t5-large, Bespoke-MiniCheck-7B
+    def __init__(self, model_name="roberta-large", cache_dir=None):
+        from minicheck.minicheck import MiniCheck
+
+        self.name = f"minicheck-{model_name}"
+        self.model = MiniCheck(model_name=model_name, cache_dir=cache_dir)
+
+    def score(self, documents, claims):
+        _, raw_probs, _, _ = self.model.score(docs=list(documents), claims=list(claims))
+        return np.asarray(raw_probs, dtype=float)
