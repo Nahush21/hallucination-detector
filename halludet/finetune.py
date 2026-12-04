@@ -36,7 +36,9 @@ def train(train_path, dev_path, out_dir, model_id=DEFAULT_NLI, epochs=2, lr=2e-5
     def metrics(pred):
         logits, labels = pred
         probs = torch.softmax(torch.tensor(logits).float(), -1)[:, 1].numpy()
-        return {"auroc": roc_auc_score(labels, probs),
+        # A tiny --limit dev set can hold one class only, where AUROC is undefined.
+        auroc = roc_auc_score(labels, probs) if len(np.unique(labels)) == 2 else 0.5
+        return {"auroc": auroc,
                 "balanced_accuracy": balanced_accuracy_score(labels, (probs >= 0.5).astype(int))}
 
     if fp16 is None:
