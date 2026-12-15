@@ -36,7 +36,8 @@ def split_sentences(answer):
     return sentences
 
 
-# All DeBERTa-v3 checkpoints (base, large, our fine-tune) share this tokenizer.
+# Default for sizing chunks: shared by all DeBERTa-v3 checkpoints (base, large, our fine-tune),
+# so training premises use it. A scorer with another tokenizer names it in `chunk_tokenizer`.
 CHUNK_TOKENIZER = "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli"
 _TOKENIZERS = {}
 
@@ -47,7 +48,8 @@ def word_token_counts(words, tokenizer=CHUNK_TOKENIZER):
     if tokenizer not in _TOKENIZERS:
         from transformers import AutoTokenizer
         _TOKENIZERS[tokenizer] = AutoTokenizer.from_pretrained(tokenizer)
-    enc = _TOKENIZERS[tokenizer](words, is_split_into_words=True, add_special_tokens=False)
+    # verbose=False: counting a whole document is not a model input, so skip the length warning.
+    enc = _TOKENIZERS[tokenizer](words, is_split_into_words=True, add_special_tokens=False, verbose=False)
     counts = [0] * len(words)
     for w in enc.word_ids():
         counts[w] += 1

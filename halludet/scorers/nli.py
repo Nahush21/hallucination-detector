@@ -14,6 +14,7 @@ class HFPairScorer:
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
         self.tokenizer = AutoTokenizer.from_pretrained(model_id)
+        self.chunk_tokenizer = model_id
         self.model = AutoModelForSequenceClassification.from_pretrained(model_id)
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self.model.to(self.device).eval()

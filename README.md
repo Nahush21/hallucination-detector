@@ -113,9 +113,13 @@ Quick CPU checks of any step: add `--limit N` to `evaluate.py`, `calibrate.py` o
   LLM-AggreFact without its RAGTruth subset. Every results table includes it as a reference
   row (`--scorer claim-only`), and the fine-tuned model is judged on AggreFact.
 - **Chunks are sized in tokens, not words.** Documents are split into whole-word windows of at
-  most 400 DeBERTa tokens (128 overlap), leaving room for the claim within 512. With 250-word
+  most 400 tokens (128 overlap), leaving room for the claim within 512. With 250-word
   windows, half of the Data2txt pairs (structured data, many tokens per word) were truncated,
-  which could cut away the very text that supports a sentence.
+  which could cut away the very text that supports a sentence. Tokens are counted in **each
+  scoring model's own tokenizer** (`chunk_tokenizer` on the scorer; DeBERTa by default and for
+  training data): HHEM is Flan-T5 and never truncates, and with DeBERTa-sized chunks 5.4% of its
+  inputs on RAGTruth test sentences exceeded 512 T5 tokens (max 550); T5-sized chunks keep all
+  of them under 512 (max 465).
 - **Honest wording.** The UI says "not found in the sources", not "false": retrieval can miss the
   passage that would support a true sentence.
 

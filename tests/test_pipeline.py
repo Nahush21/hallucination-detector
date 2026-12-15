@@ -48,6 +48,21 @@ def test_chunked_scorer_finds_support_in_a_late_chunk():
     assert "1932" in evidence[0]
 
 
+def test_chunks_are_sized_in_the_scoring_models_own_tokens():
+    t5 = "google/flan-t5-base"  # HHEM's tokenizer
+    doc = " ".join(['{"name":"Café","stars":4.5,"wifi":"free","hours":"Mo-Fr 09:00-17:00"}'] * 120
+                   + [f"w{i}" for i in range(300)])
+
+    def longest_in_t5(scorer):
+        return max(sum(word_token_counts(c.split(), t5)) for c in scorer._chunks(doc))
+
+    class T5Scorer(WordOverlapScorer):
+        chunk_tokenizer = t5
+
+    assert longest_in_t5(ChunkedScorer(WordOverlapScorer())) > 400  # DeBERTa-sized: too long for T5
+    assert longest_in_t5(ChunkedScorer(T5Scorer())) <= 400
+
+
 def test_top2_aggregate_averages_the_two_best_chunks():
     doc = " ".join(["filler"] * 600) + " the bridge opened in 1932 " + " ".join(["filler"] * 100)
     claim = ["the bridge opened in 1932"]

@@ -38,6 +38,7 @@ class LLMJudgeScorer:
         from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
         self.tokenizer = AutoTokenizer.from_pretrained(model_id, padding_side="left")
+        self.chunk_tokenizer = model_id
         if self.tokenizer.pad_token is None:
             self.tokenizer.pad_token = self.tokenizer.eos_token
         # T4 has no bf16, so compute in fp16.

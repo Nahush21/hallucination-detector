@@ -10,6 +10,9 @@ class HHEMScorer:
     REVISION = "de9a5e6ba9ba49531a022dba17e35ffeb2a6fad8"
 
     batch_size = 8
+    # HHEM is Flan-T5 inside and never truncates, so chunks must be sized in its tokens:
+    # 400 DeBERTa tokens of structured data can be well over 400 T5 tokens.
+    chunk_tokenizer = "google/flan-t5-base"
 
     def __init__(self, device=None, max_doc_words=1500):
         """HHEM has no length limit, so an 18k-word document would run a T4 out of

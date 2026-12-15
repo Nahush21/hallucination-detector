@@ -23,6 +23,7 @@ class LettuceScorer:
         from lettucedetect.models.inference import HallucinationDetector
 
         self.name = "lettucedetect-" + model_path.rstrip("/").split("/")[-1].removeprefix("lettucedect-")
+        self.chunk_tokenizer = model_path
         self.detector = HallucinationDetector(method="transformer", model_path=model_path,
                                               max_length=max_length)
 

@@ -5,6 +5,10 @@ Install on Kaggle: pip install "minicheck @ git+https://github.com/Liyan06/MiniC
 """
 import numpy as np
 
+# For ChunkedScorer only; the package also chunks internally, in these same tokenizers.
+TOKENIZERS = {"roberta-large": "roberta-large", "deberta-v3-large": "microsoft/deberta-v3-large",
+              "flan-t5-large": "google/flan-t5-large", "Bespoke-MiniCheck-7B": "bespokelabs/Bespoke-MiniCheck-7B"}
+
 
 class MiniCheckScorer:
     batch_size = 256  # the package chunks documents and batches internally
@@ -13,6 +17,7 @@ class MiniCheckScorer:
         from minicheck.minicheck import MiniCheck
 
         self.name = f"minicheck-{model_name}"
+        self.chunk_tokenizer = TOKENIZERS[model_name]
         self.model = MiniCheck(model_name=model_name, cache_dir=cache_dir)
 
     def score(self, documents, claims):

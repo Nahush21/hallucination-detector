@@ -6,7 +6,7 @@ import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-from ..text import chunk_text
+from ..text import CHUNK_TOKENIZER, chunk_text
 
 
 def top_chunks(claim, chunks, k):
@@ -23,10 +23,14 @@ AGGREGATES = {"max": lambda s: s[0], "top2": lambda s: float(np.mean(s[:2]))}  #
 
 class ChunkedScorer:
     def __init__(self, base, chunk_size=400, overlap=128, top_k=None, aggregate="max"):
-        """chunk_size and overlap are in tokens (see text.chunk_text). top_k scores only the k most similar chunks per claim, which bounds the cost
-        on long documents; None scores every chunk. aggregate is a key of AGGREGATES."""
+        """chunk_size and overlap are in tokens of the base model's own tokenizer
+        (base.chunk_tokenizer, default DeBERTa-v3; see text.chunk_text), so a chunk always
+        leaves room for the claim within that model's 512 tokens. top_k scores only the k
+        most similar chunks per claim, which bounds the cost on long documents; None scores
+        every chunk. aggregate is a key of AGGREGATES."""
         assert aggregate in AGGREGATES, aggregate
         self.base, self.chunk_size, self.overlap, self.top_k = base, chunk_size, overlap, top_k
+        self.tokenizer = getattr(base, "chunk_tokenizer", CHUNK_TOKENIZER)
         self.aggregate = aggregate
         self.name = (f"{base.name}+chunk{chunk_size}t" + (f"-top{top_k}" if top_k else "")
                      + ("" if aggregate == "max" else f"-{aggregate}"))
@@ -37,7 +41,7 @@ class ChunkedScorer:
         if document not in self._chunk_cache:
             if len(self._chunk_cache) > 512:
                 self._chunk_cache.clear()
-            self._chunk_cache[document] = chunk_text(document, self.chunk_size, self.overlap)
+            self._chunk_cache[document] = chunk_text(document, self.chunk_size, self.overlap, self.tokenizer)
         return self._chunk_cache[document]
 
     def chunk_scores(self, documents, claims):
