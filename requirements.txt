@@ -8,6 +8,7 @@ transformers
 sentencepiece
 accelerate
 pysbd
+nltk
 gradio
 nbformat
 fastapi

@@ -1,4 +1,6 @@
 import random
+import sys
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -6,6 +8,7 @@ import pytest
 from halludet.calibration import apply_temperature, fit_temperature, threshold_for_precision
 from halludet.errors import error_breakdown, tag_claim
 from halludet.eval.schema import Example
+from halludet.scorers.alignscore import chunk_sentences
 from halludet.scorers.chunked import ChunkedScorer
 from halludet.scorers.lettuce import support_from_tokens
 from halludet.scorers.llm_judge import yes_probability
@@ -70,6 +73,32 @@ def test_top2_aggregate_averages_the_two_best_chunks():
     top2 = ChunkedScorer(WordOverlapScorer(), aggregate="top2")
     assert top2.score([doc], claim)[0] == pytest.approx((ranked[0][0] + ranked[1][0]) / 2)
     assert top2.name.endswith("-top2")
+
+
+def test_alignscore_chunks_follow_the_reference_grouping():
+    sentences = [" ".join(["word"] * 79) + "." for _ in range(10)]  # 800 words -> 3 chunks wanted
+    chunks = chunk_sentences(" ".join(sentences), sentences)
+    # 10 sentences // 3 = 3 per chunk, so the reference ends with a one-sentence chunk
+    assert [c.count(".") for c in chunks] == [3, 3, 3, 1]
+    assert chunk_sentences("Short.", ["Short."]) == ["Short."]
+    assert chunk_sentences("", []) == [""]
+
+
+def test_chatbot_completeness_views():
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+    from eval_chatbot import answer_completeness
+
+    def row(sentence, in_baseline, in_final, flagged, action="removed"):
+        return {"qid": "0", "gold_answer": "1832, Paris", "action": action, "sentence": sentence,
+                "in_baseline": in_baseline, "in_final": in_final, "flagged": flagged}
+
+    rows = [row("It opened in 1832.", "1", "1", "0"), row("It is in Paris.", "1", "1", "1"),
+            {**row("Unanswerable.", "1", "1", "0"), "qid": "1", "gold_answer": ""}]
+    c = answer_completeness(rows)
+    assert c["n"] == 1  # unanswerable questions have no gold answer
+    assert c["baseline"]["complete"] == 1.0  # chatbot alone said everything
+    assert c["shown"]["mean_recall"] == pytest.approx(0.5)  # "Paris" sentence was flagged and removed
+    assert c["unflagged"]["mean_recall"] == pytest.approx(0.5)
 
 
 def test_lettuce_sentence_score_is_one_minus_the_worst_token():

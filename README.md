@@ -46,8 +46,8 @@ By default it uses Vectara's HHEM-2.1-open with threshold 0.5. After training, u
 
 | Path | What it does |
 |---|---|
-| `halludet/eval/` | Evaluation harness: dataset converters (LLM-AggreFact, RAGTruth), metrics (balanced accuracy, F1 on unsupported, AUROC, ECE), per-dataset thresholds tuned on dev, results JSON with git commit |
-| `halludet/scorers/` | Scorers with one interface, `score(documents, claims) -> P(supported)`: HHEM, MiniCheck, LettuceDetect, a 4-bit LLM judge (Qwen2.5-7B), any HF NLI/classifier, and `ChunkedScorer` for long documents |
+| `halludet/eval/` | Evaluation harness: dataset converters (LLM-AggreFact, RAGTruth), metrics (balanced accuracy, F1 on unsupported, AUROC, ECE), per-dataset thresholds tuned on dev, results JSON with git commit, ms/claim and peak GPU memory |
+| `halludet/scorers/` | Scorers with one interface, `score(documents, claims) -> P(supported)`: HHEM, MiniCheck, AlignScore (reimplemented inference, official checkpoints), LettuceDetect, a 4-bit LLM judge (Qwen2.5-7B), any HF NLI/classifier, and `ChunkedScorer` for long documents |
 | `halludet/text.py` | Sentence splitting and chunking, shared by training, evaluation and the app |
 | `halludet/training_data.py` | Sentence-level RAGTruth data + rule-based hard negatives (changed numbers, flipped negations) |
 | `halludet/finetune.py` | Fine-tunes DeBERTa-v3 (from an NLI checkpoint) as a 2-class verifier |

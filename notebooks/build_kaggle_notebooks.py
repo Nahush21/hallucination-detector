@@ -35,7 +35,7 @@ def setup_cells(extra_pip=""):
 def baselines_notebook():
     return [
         md("# Step 1–2 check: baselines on LLM-AggreFact\n\n"
-           "Runs HHEM-2.1-open, three MiniCheck models, LettuceDetect and a 4-bit LLM judge through "
+           "Runs HHEM-2.1-open, three MiniCheck models, AlignScore (base and large), LettuceDetect and a 4-bit LLM judge through "
            "the `halludet` harness (no extra chunking, so the numbers are comparable with the leaderboard). "
            "**Gate:** each model's mean balanced accuracy should be within about 1 point of "
            "https://llm-aggrefact.github.io. If not, the harness has a bug.\n\n"
@@ -73,6 +73,12 @@ def baselines_notebook():
              "run(lambda: MiniCheckScorer('roberta-large'))"),
         code("run(lambda: MiniCheckScorer('deberta-v3-large'))"),
         code("run(lambda: MiniCheckScorer('flan-t5-large'))"),
+        md("## AlignScore\nOur reimplementation of the reference `nli_sp` inference (the package no "
+           "longer installs), loading the official checkpoints (2 GB base, 4.9 GB large). Compare with "
+           "the AlignScore rows on the leaderboard: a big gap means the reimplementation is off."),
+        code("from halludet.scorers.alignscore import AlignScoreScorer\n"
+             "run(lambda: AlignScoreScorer('base'))"),
+        code("run(lambda: AlignScoreScorer('large'))"),
         md("## LettuceDetect\nTrained on RAGTruth, so only its non-RAGTruth datasets are a fair "
            "comparison (the summary below excludes RAGTruth for it). Sentence score = one minus "
            "the highest hallucination probability of any token."),
@@ -93,7 +99,8 @@ def baselines_notebook():
              "    no_rt = np.mean([m['balanced_accuracy'] for s, m in r['per_source'].items() if s != 'RAGTruth'])\n"
              "    print(f\"{name:<34} dev-tuned {r['mean_balanced_accuracy']:.3f}   \"\n"
              "          f\"no-RAGTruth {no_rt:.3f}   @0.5 {r['mean_balanced_accuracy_at_0.5']:.3f}   \"\n"
-             "          f\"{1000 * r['seconds_per_claim']:.1f} ms/claim\")"),
+             "          f\"{1000 * r['seconds_per_claim']:.1f} ms/claim   \"\n"
+             "          f\"GPU peak {r['gpu_peak_mb'] or 0:.0f} MB\")"),
         code("!cd /kaggle/working && zip -qr baselines_v0.zip results scores && ls -lh baselines_v0.zip"),
     ]
 

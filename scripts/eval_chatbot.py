@@ -8,6 +8,9 @@ sources, 0 = not). Ideally a second person labels a sample too.
 A sentence saying the sources don't contain the answer counts as supported (1).
 Step 3 computes the metrics:
     python scripts/eval_chatbot.py score results/chatbot_eval.csv
+Answer completeness needs no labels: it checks how much of each answerable question's gold
+answer is in the answer, before the verifier, as shown to the user, and in the unflagged
+sentences alone, so it shows what the verifier costs in useful content.
 Second labeller: copy the CSV, have them fill `label` for 30-40 questions without seeing
 yours, then report agreement:
     python scripts/eval_chatbot.py agree results/chatbot_eval.csv results/chatbot_eval_2.csv
@@ -22,6 +25,8 @@ import random
 import re
 import sys
 from pathlib import Path
+
+import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -116,6 +121,28 @@ def run(n, n_numeric, out, config_path, policy, seed):
     print(f"wrote {len(rows)} sentences to {out}; now fill in the `label` column (1/0).")
 
 
+def answer_completeness(rows):
+    """Gold-answer recall per answerable question for three views of the answer: the
+    chatbot alone, what the user is shown (minus removed sentences), and the unflagged
+    sentences only (what the user can trust without a warning)."""
+    from halludet.eval.metrics import gold_recall
+
+    views = {"baseline": lambda r: r["in_baseline"] == "1",
+             "shown": lambda r: r["in_final"] == "1" and not (r["action"] == "removed" and r["flagged"] == "1"),
+             "unflagged": lambda r: r["in_final"] == "1" and r["flagged"] == "0"}
+    questions = {}
+    for r in rows:
+        if r["gold_answer"].strip():
+            questions.setdefault(r["qid"], []).append(r)
+    out = {"n": len(questions)}
+    for view, keep in views.items():
+        recalls = [gold_recall(" ".join(r["sentence"] for r in qrows if keep(r)), qrows[0]["gold_answer"])
+                   for qrows in questions.values()]
+        out[view] = {"mean_recall": float(np.mean(recalls)) if recalls else float("nan"),
+                     "complete": float(np.mean([x == 1.0 for x in recalls])) if recalls else float("nan")}
+    return out
+
+
 def score(path):
     with open(path, encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
@@ -135,6 +162,7 @@ def score(path):
     for r in {r["qid"]: r for r in rows}.values():
         actions[r["action"]] = actions.get(r["action"], 0) + 1
     verify_s = [float(r["verify_seconds"]) for r in {r["qid"]: r for r in rows}.values()]
+    completeness = answer_completeness(rows)
 
     print(f"unsupported sentences, chatbot alone:          {rate(baseline)}")
     print(f"unsupported among unflagged, with verifier:    {rate(trusted)}")
@@ -146,6 +174,12 @@ def score(path):
         print(f"correct sentences wrongly flagged/removed:     {100 * false_alarm:.1f}%")
     for kind in sorted({r["kind"] for r in baseline}):
         print(f"  chatbot alone, {kind + ':':<24} {rate([r for r in baseline if r['kind'] == kind])}")
+    print(f"answer completeness, {completeness['n']} answerable questions (gold-answer word recall; "
+          f"no labels needed):")
+    for view, label in (("baseline", "chatbot alone"), ("shown", "shown to the user, verified"),
+                        ("unflagged", "unflagged sentences only")):
+        m = completeness[view]
+        print(f"  {label + ':':<30} mean {m['mean_recall']:.3f}, whole gold answer in {100 * m['complete']:.1f}%")
     print(f"actions: {actions}")
     print(f"mean verification time per question: {sum(verify_s) / len(verify_s):.2f} s")
 

@@ -22,7 +22,7 @@ Tracks [Revised_Build_Plan.md](Revised_Build_Plan.md). Last updated **15 Dec 202
 |---|---|---|---|
 | 1 | Confirm Kaggle / HF Hub / W&B accounts and add `HF_TOKEN` as a Kaggle secret | You | Everything on GPU |
 | 2 | Run `notebooks/01_baselines_kaggle.ipynb` on a T4 (HHEM + MiniCheck on LLM-AggreFact) and download the results JSON | You | **Week-1 gate**, table v0 |
-| 3 | Add AlignScore scorer, GPU-memory logging and answer-completeness metric | Claude | Week 2 + 4 gaps |
+| ~~3~~ | ~~Add AlignScore scorer, GPU-memory logging and answer-completeness metric~~ ✅ done 15 Dec | Claude | |
 | 4 | Run `scripts/eval_chatbot.py run`, then label all 100 questions in `results/chatbot_eval.csv` | You | Defensible milestone |
 | 5 | Find a second labeller for 30–40 questions; run the agreement command | You | Defensible milestone |
 | 6 | Run `scripts/evaluate.py` on full baseline scores and look at the error breakdown | Claude + You | **Week-5 gate** |
@@ -36,7 +36,7 @@ Don't spend GPU time on `02_train_kaggle.ipynb` until #2 and #6 pass.
 | Phase | Avg rating | State |
 |---|---|---|
 | Week 0 Setup | 2.8 | Repo fine; accounts and licences unconfirmed |
-| Phase 1 Weeks 1–4 | 3.2 | Code is mostly there; **no full-scale results yet** |
+| Phase 1 Weeks 1–4 | 3.3 | Code is mostly there; **no full-scale results yet** |
 | Phase 2 Week 5 | 2.0 | Tagging code only |
 | Phase 3 Weeks 6–9 | 2.3 | Dataset done; hard negatives off-plan; nothing trained |
 | Phase 4 Weeks 10–12 | 1.0 | Not started |
@@ -65,9 +65,9 @@ Don't spend GPU time on `02_train_kaggle.ipynb` until #2 and #6 pass.
 - [x] **4** DeBERTa NLI: 0.631 BAcc on 160 RAGTruth sentences (CPU)
 - [ ] **3** MiniCheck (DeBERTa / RoBERTa / Flan-T5)
 - [ ] **3** LettuceDetect (sentence score = 1 − worst token)
-- [ ] **1** AlignScore
+- [ ] **3** AlignScore base/large: reference `nli_sp` inference reimplemented (the package no longer installs), official pinned checkpoints; chunking unit-tested, never run on real data
 - [ ] **3** LLM judge, Qwen2.5-7B 4-bit: code done, never run, scores not cached to HF Hub
-- [ ] **2** Log latency (✓) and GPU memory (✗) per scorer
+- [ ] **3** Log latency and peak GPU memory per scorer (results JSON, score cache, `format_table`); GPU path runs for the first time on Kaggle
 - [ ] **2** Results table **v0**: only the CPU sample table in the README
 
 ## Week 3: Splitter and chunker (S3)
@@ -88,7 +88,7 @@ Don't spend GPU time on `02_train_kaggle.ipynb` until #2 and #6 pass.
 - [ ] **3** 100-question test set (50 answerable, 25 number-heavy, 25 unanswerable): script ready, never run
 - [ ] **1** You label all 100
 - [ ] **2** Second labeller on 30–40 questions + Cohen's kappa (code ✓, no labeller yet)
-- [ ] **3** Measure with vs without verifier: unsupported rate ✓, wrongly removed ✓, latency ✓, **answer completeness ✗**
+- [ ] **3** Measure with vs without verifier: unsupported rate, wrongly removed, latency, answer completeness (gold-answer recall: alone / shown / unflagged): all coded, never run
 - [ ] **1** ✅ **MILESTONE:** first headline sentence written with real numbers
 
 ## Week 5: Error analysis

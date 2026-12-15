@@ -32,6 +32,29 @@ def _git_commit():
         return "unknown"
 
 
+def _cuda():
+    try:
+        import torch
+    except ImportError:
+        return None
+    return torch.cuda if torch.cuda.is_available() else None
+
+
+def reset_gpu_peak():
+    if cuda := _cuda():
+        for d in range(cuda.device_count()):
+            cuda.reset_peak_memory_stats(d)
+
+
+def gpu_peak_mb():
+    """Peak memory PyTorch allocated since reset_gpu_peak(), summed over GPUs (a 4-bit
+    judge may be split across two), in MB; None without a GPU. Counts the model weights
+    already on the GPU, so it is what the scorer needs, not just its activations."""
+    if cuda := _cuda():
+        return sum(cuda.max_memory_allocated(d) for d in range(cuda.device_count())) / 2**20
+    return None
+
+
 def score_examples(scorer, examples, batch_size=None):
     batch_size = batch_size or getattr(scorer, "batch_size", 32)
     scores, start = [], time.perf_counter()
@@ -52,27 +75,30 @@ def fingerprint(examples):
     return h.hexdigest()
 
 
-def cached_scores(scorer, examples, path):
-    """Scores are expensive on large sets; keep them so metrics can be recomputed for free."""
-    path = Path(path)
+def cached_scores(scorer, examples, path=None):
+    """(scores, seconds per claim, peak GPU MB or None). Scores are expensive on large
+    sets; with a path, keep them so metrics can be recomputed for free."""
     key = fingerprint(examples)
-    if path.exists():
+    if path and Path(path).exists():
         cached = np.load(path)
         if "fingerprint" in cached and str(cached["fingerprint"]) == key:
-            return cached["scores"], float(cached["seconds_per_claim"])
+            mb = float(cached["gpu_peak_mb"]) if "gpu_peak_mb" in cached else float("nan")
+            return cached["scores"], float(cached["seconds_per_claim"]), None if np.isnan(mb) else mb
+    reset_gpu_peak()
     scores, sec = score_examples(scorer, examples)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    np.savez(path, scores=scores, seconds_per_claim=sec, fingerprint=key)
-    return scores, sec
+    mb = gpu_peak_mb()
+    if path:
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
+        np.savez(path, scores=scores, seconds_per_claim=sec, fingerprint=key,
+                 gpu_peak_mb=float("nan") if mb is None else mb)
+    return scores, sec, mb
 
 
 def evaluate(scorer, dev, test, seed=0, out_dir="results", cache_dir=None):
-    if cache_dir:
-        dev_scores, _ = cached_scores(scorer, dev, Path(cache_dir) / f"{scorer.name}_dev.npz")
-        test_scores, sec_per_claim = cached_scores(scorer, test, Path(cache_dir) / f"{scorer.name}_test.npz")
-    else:
-        dev_scores, _ = score_examples(scorer, dev)
-        test_scores, sec_per_claim = score_examples(scorer, test)
+    path = (lambda split: Path(cache_dir) / f"{scorer.name}_{split}.npz") if cache_dir else (lambda split: None)
+    dev_scores, _, dev_mb = cached_scores(scorer, dev, path("dev"))
+    test_scores, sec_per_claim, test_mb = cached_scores(scorer, test, path("test"))
+    measured = [mb for mb in (dev_mb, test_mb) if mb is not None]
 
     dev_groups = _by_source(dev, dev_scores)
     per_source = {}
@@ -86,6 +112,7 @@ def evaluate(scorer, dev, test, seed=0, out_dir="results", cache_dir=None):
         "git_commit": _git_commit(),
         "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "seconds_per_claim": sec_per_claim,
+        "gpu_peak_mb": max(measured) if measured else None,
         "per_source": per_source,
         "mean_balanced_accuracy": float(np.mean([m["balanced_accuracy"] for m in per_source.values()])),
         "mean_balanced_accuracy_at_0.5": float(np.mean(
@@ -100,8 +127,11 @@ def evaluate(scorer, dev, test, seed=0, out_dir="results", cache_dir=None):
 
 def format_table(result):
     cols = ["n", "frac_supported", "balanced_accuracy", "f1_unsupported", "auroc", "ece"]
+    gpu = result.get("gpu_peak_mb")
     lines = [f"scorer: {result['scorer']}   mean BAcc (dev-tuned): {result['mean_balanced_accuracy']:.3f}"
-             f"   mean BAcc (@0.5): {result['mean_balanced_accuracy_at_0.5']:.3f}",
+             f"   mean BAcc (@0.5): {result['mean_balanced_accuracy_at_0.5']:.3f}"
+             f"   {1000 * result['seconds_per_claim']:.1f} ms/claim"
+             f"   GPU peak: {'n/a (CPU)' if gpu is None else f'{gpu:.0f} MB'}",
              f"{'source':<22}" + "".join(f"{c:>18}" for c in cols)]
     for source, m in result["per_source"].items():
         lines.append(f"{source:<22}" + "".join(

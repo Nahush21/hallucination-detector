@@ -1,5 +1,7 @@
 """Metrics for binary support classification. Scores are P(supported) in [0, 1];
 the unsupported class (label 0) is the positive class for F1."""
+import re
+
 import numpy as np
 from sklearn.metrics import balanced_accuracy_score, f1_score, roc_auc_score
 
@@ -43,3 +45,18 @@ def compute_metrics(labels, scores, threshold):
         "auroc": float(roc_auc_score(labels, scores)) if both_classes else float("nan"),
         "ece": expected_calibration_error(labels, scores),
     }
+
+
+def normalize_answer(text):
+    """SQuAD-style: lowercase, no punctuation (so "1,832" matches "1832"), no articles."""
+    return " ".join(w for w in re.sub(r"[^\w\s]", "", text.lower()).split() if w not in ("a", "an", "the"))
+
+
+def gold_recall(answer, gold):
+    """Answer completeness: the fraction of the gold answer's words found anywhere in the
+    answer, after normalisation; 1.0 = the whole gold answer is there. NaN without a gold answer."""
+    gold_words = normalize_answer(gold).split()
+    if not gold_words:
+        return float("nan")
+    words = set(normalize_answer(answer).split())
+    return sum(w in words for w in gold_words) / len(gold_words)

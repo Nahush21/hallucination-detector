@@ -5,8 +5,8 @@ import pytest
 
 from halludet.eval.datasets import (aggrefact_rows_to_examples, ragtruth_rows_to_examples,
                                     split_by_document)
-from halludet.eval.harness import evaluate
-from halludet.eval.metrics import compute_metrics, expected_calibration_error
+from halludet.eval.harness import evaluate, gpu_peak_mb
+from halludet.eval.metrics import compute_metrics, expected_calibration_error, gold_recall
 from halludet.eval.schema import Example
 from halludet.scorers.base import ConstantScorer, OracleScorer, RandomScorer
 
@@ -59,6 +59,21 @@ def test_score_cache_reused(splits, tmp_path):
     other.name = first["scorer"]
     second = evaluate(other, dev, test, out_dir=tmp_path, cache_dir=tmp_path / "c")
     assert first["per_source"] == second["per_source"]
+
+
+def test_gpu_peak_is_recorded_and_survives_the_cache(splits, tmp_path):
+    dev, test = splits
+    first = evaluate(RandomScorer(seed=0), dev, test, out_dir=tmp_path, cache_dir=tmp_path / "c")
+    second = evaluate(RandomScorer(seed=0), dev, test, out_dir=tmp_path, cache_dir=tmp_path / "c")
+    assert "gpu_peak_mb" in first and first["gpu_peak_mb"] == second["gpu_peak_mb"]
+    if gpu_peak_mb() is None:  # CPU machine
+        assert first["gpu_peak_mb"] is None
+
+
+def test_gold_recall_normalises_and_counts_gold_words():
+    assert gold_recall("Lincoln was born in 1,809.", "1809") == 1.0
+    assert gold_recall("He was the sixteenth president.", "the 16th president") == 0.5
+    assert np.isnan(gold_recall("anything", ""))
 
 
 def test_ece_of_perfectly_calibrated_bins():

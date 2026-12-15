@@ -4,7 +4,8 @@
     python scripts/evaluate.py --scorer models/verifier-base --data aggrefact --exclude-ragtruth
     python scripts/evaluate.py --scorer nli --data ragtruth --limit 200      # quick CPU check
 
---scorer: hhem | nli (off-the-shelf DeBERTa NLI) | minicheck-<variant> | lettuce (LettuceDetect)
+--scorer: hhem | nli (off-the-shelf DeBERTa NLI) | minicheck-<variant> | alignscore or alignscore-large
+| lettuce (LettuceDetect)
 | judge or judge:<model id> (4-bit LLM judge; slow, run once and reuse the cached scores) | a model id or path
 | claim-only (reference: TF-IDF on the claim alone, fitted on --data-dir/train.jsonl).
 Every model is wrapped in the chunker, so long documents are handled the same way.
@@ -33,6 +34,9 @@ def make_scorer(name):
     if name.startswith("minicheck-"):
         from halludet.scorers.minicheck import MiniCheckScorer
         return MiniCheckScorer(name.removeprefix("minicheck-"))
+    if name.startswith("alignscore"):
+        from halludet.scorers.alignscore import AlignScoreScorer
+        return AlignScoreScorer(name.removeprefix("alignscore").removeprefix("-") or "base")
     if name == "lettuce":
         from halludet.scorers.lettuce import LettuceScorer
         return LettuceScorer()
