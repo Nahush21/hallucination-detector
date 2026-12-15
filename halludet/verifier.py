@@ -18,9 +18,10 @@ class VerifierConfig:
     scorer: str = "hhem"  # "hhem", or a Hugging Face model id / local path for HFPairScorer
     threshold: float = 0.5
     temperature: float = 1.0
-    chunk_size: int = 250
-    overlap: int = 60
+    chunk_size: int = 400  # tokens
+    overlap: int = 128
     top_k: int = 3
+    aggregate: str = "max"  # how chunk scores combine: "max" or "top2" (see scorers/chunked.py)
 
     def save(self, path):
         Path(path).write_text(json.dumps(asdict(self), indent=2))
@@ -39,10 +40,20 @@ def build_scorer(name):
 
 
 class Verifier:
+    """Also a scorer (name, batch_size, score), so the harness can evaluate exactly what
+    the app and the HTTP service run."""
+
     def __init__(self, config=None, base_scorer=None):
         self.config = config or VerifierConfig()
         base = base_scorer or build_scorer(self.config.scorer)
-        self.scorer = ChunkedScorer(base, self.config.chunk_size, self.config.overlap, self.config.top_k)
+        self.scorer = ChunkedScorer(base, self.config.chunk_size, self.config.overlap,
+                                    self.config.top_k, self.config.aggregate)
+        self.name = f"verifier-{self.scorer.name}"
+        self.batch_size = self.scorer.batch_size
+
+    def score(self, documents, claims):
+        """Calibrated P(supported) per (document, claim) pair; claims are not split."""
+        return apply_temperature(self.scorer.score(documents, claims), self.config.temperature)
 
     def verify(self, documents, answer):
         """documents: a string or list of strings. Returns per-sentence scores and labels;

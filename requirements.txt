@@ -10,3 +10,6 @@ accelerate
 pysbd
 gradio
 nbformat
+fastapi
+uvicorn
+httpx
