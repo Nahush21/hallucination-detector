@@ -6,7 +6,7 @@ is enough to flag the sentence.
 It was trained on RAGTruth, so only compare it on data without RAGTruth
 (AggreFact --exclude-ragtruth), the same rule as for our fine-tuned model.
 
-Install on Kaggle: pip install lettucedetect
+Install on Kaggle: pip install lettucedetect==0.2.3 (later versions are reworking this API)
 """
 import numpy as np
 

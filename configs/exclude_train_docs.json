@@ -1,0 +1,33 @@
+{
+  "reason": "RAGTruth training documents that reappear in LLM-AggreFact dev/test outside its RAGTruth subset (scripts/check_leakage.py); build_training_data.py drops them.",
+  "doc_ids": [
+    "11380",
+    "11784",
+    "11796",
+    "11797",
+    "11845",
+    "11849",
+    "11885",
+    "11931",
+    "11933",
+    "11972",
+    "11998",
+    "12002",
+    "12051",
+    "12088",
+    "15603",
+    "15611",
+    "15625",
+    "15672",
+    "15678",
+    "15715",
+    "15719",
+    "15720",
+    "15742",
+    "15751",
+    "15766",
+    "15805",
+    "15813",
+    "15814"
+  ]
+}

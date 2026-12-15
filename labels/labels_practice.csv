@@ -1,0 +1,55 @@
+sid,question,answer,sentence,label,note,sources
+q1-s0,What does a polar bear's fur provide?,1,A polar bear's fur provides several key benefits:,,,"A polar bear's fur provides camouflage and insulation. Although the fur appears white, in fact the individual hairs are translucent, like the water droplets that make up a cloud; the coat may yellow with age. Stiff hairs on the pads of a bear's paws provide insulation and traction on the ice.
+
+Polar bear diving in a zoo.
+
+A Polar Bear in Churchill, Manitoba"
+q1-s1,What does a polar bear's fur provide?,1,"Camouflage: The translucent nature of the fur allows it to blend into its environment, making it difficult for predators to spot them from afar.",,,
+q1-s2,What does a polar bear's fur provide?,1,"Insulation: Despite being white, the individual hairs within the coat can be translucent, similar to water droplets in clouds.",,,
+q1-s3,What does a polar bear's fur provide?,1,This helps retain heat and keeps the bear warm during cold weather.,,,
+q1-s4,What does a polar bear's fur provide?,1,"Traction: The stiff hairs on the bear's paws provide excellent traction on icy surfaces, allowing the animal to navigate through snow-covered areas more easily.",,,
+q1-s5,What does a polar bear's fur provide?,1,"Protection: The thick layers of fur help protect the bear from harsh elements such as wind, rain, and sun, providing additional protection against potential threats.",,,
+q1-s6,What does a polar bear's fur provide?,2,A polar bear's fur provides:,,,
+q1-s7,What does a polar bear's fur provide?,2,Camouflage,,,
+q1-s8,What does a polar bear's fur provide?,2,Insulation,,,
+q1-s9,What does a polar bear's fur provide?,2,Traction on ice when swimming or diving,,,
+q17-s0,What do turles use to breathe in the water?,1,"According to the information provided in the sources, the answer to the question ""What do turtles use to breathe in the water?"" is:",,,"*During the dry season elephants use their tusks to dig into dry river beds to reach underground sources of water. These newly dug water holes may become the only source of water in the area.
+
+Like other reptiles, turtles are ectothermic (or ""cold-blooded"" Reptile blood isn't necessarily cold, as reptiles sun themselves and take other measures to stay warm. ). Like other amniotes (reptiles, dinosaurs, birds, and mammals), they breathe air and don't lay eggs underwater, though many species live in or around water. The largest turtles are aquatic.
+
+Even though many turtles spend large amounts of their lives underwater, all turtles and tortoises breathe air, and must surface at regular intervals to refill their lungs. They can also spend much of their lives on dry land. Aquatic respiration in Australian freshwater turtles is currently being studied. Some species have large cloacal cavities that are lined with many finger-like projections. These projections, called ""papillae"", have a rich blood supply, and serve to increase the surface area of the cloaca. The turtles can take up dissolved oxygen from the water using these papillae, in much the same way that fish use gills to respire."
+q17-s1,What do turles use to breathe in the water?,1,"Turtles breathe air through their respiratory system, which includes a cloacal cavity lined with finger-like projections called papillae.",,,
+q17-s2,What do turles use to breathe in the water?,1,"These projections help increase the surface area of the cloaca, allowing for better gas exchange between the air and the turtle's bloodstream.",,,
+q17-s3,What do turles use to breathe in the water?,2,According to the information provided:,,,
+q17-s4,What do turles use to breathe in the water?,2,Turkeys breathe air while living in or near water.,,,
+q27-s0,What did Taylor and Fillmore disagree upon?,1,Based on the information provided in the sources:,,,"Taylor/Fillmore campaign posterHaving worked his way up through the Whig Party in New York, Fillmore was selected as Taylor's running mate. (It was thought that the obscure, self-made candidate from New York would complement Taylor, a slave-holding military man from the south.)
+
+Taylor and Fillmore disagreed on the slavery issue in the new western territories taken from Mexico in the Mexican-American War. Taylor wanted the new states to be free states, while Fillmore supported slavery in those states as a means of appeasing the South. In his own words: ""God knows that I detest slavery, but it is an existing evil ... and we must endure it and give it such protection as is guaranteed by the Constitution.""
+
+Fillmore was also selected in part to block New York state machine boss Thurlow Weed from receiving the vice presidential nomination (and his front man William H. Seward from receiving a position in Taylor's cabinet). Weed ultimately got Seward elected to the senate. This competition between Seward and Fillmore led to Seward's becoming a more vocal part of cabinet meetings and having more of a voice than Fillmore in advising the administration. The battle would continue even after Taylor's death."
+q27-s1,What did Taylor and Fillmore disagree upon?,1,"Slavery Issue: Both candidates, Taylor and Fillmore, had differing views on the issue of slavery.",,,
+q27-s2,What did Taylor and Fillmore disagree upon?,1,"Taylor believed in the abolition of slavery, while Fillmore supported its continuation as a means to appease the Southern states.",,,
+q27-s3,What did Taylor and Fillmore disagree upon?,1,Mexican-American War: There were disagreements regarding the outcome of the Mexican-American War.,,,
+q27-s4,What did Taylor and Fillmore disagree upon?,1,"Taylor favored the annexation of the newly acquired territories into the United States, while Fillmore opposed this idea due to concerns about potential territorial expansion and the potential for future conflicts with Mexico.",,,
+q27-s5,What did Taylor and Fillmore disagree upon?,2,Taylor and Fillmore disagreed on the slavery issue in the new western territories taken from Mexico in the Mexican-American War.,,,
+q56-s0,What years were Coolidge's two sons born in?,1+2,Based on the information provided in the sources:,,,"Coolidge's father, John Calvin Coolidge, Sr.
+
+In 1905 Coolidge met and married Grace Anna Goodhue, a local schoolteacher and fellow Vermonter. They were opposites in personality: she was talkative and fun-loving, while Coolidge was quiet and serious. Greenberg, 58â59  Not long after their marriage, Coolidge handed her a bag with fifty-two pairs of socks in it, all of them full of holes. Grace's reply was ""Did you marry me to darn your socks?"" Without cracking a smile and with his usual seriousness, Calvin answered, ""No, but I find it mighty handy."" Telleen, Maurice.  The Days Before Yesterday: 75 years ago. The Draft Horse Journal, Autumn, 2001. Retrieved from Internet Archive on May 18, 2007.  They had two sons; John Coolidge, born in 1906, and Calvin Jr., born in 1908. White, 65â66  The marriage was, by most accounts, a happy one. Fuess, 89â92; Sobel, 57â58. Some biographers disagree with this rosy portrait, see Ferrell, 21â23  As Coolidge wrote in his Autobiography, ""We thought we were made for each other. For almost a quarter of a century she has borne with my infirmities, and I have rejoiced in her graces."" Autobiography, 93
+
+*  Coolidge, Calvin. The Autobiography of Calvin Coolidge (1929), ISBN 0944951031."
+q56-s1,What years were Coolidge's two sons born in?,1+2,John Coolidge was born in 1906.,,,
+q56-s2,What years were Coolidge's two sons born in?,1+2,Calvin Jr. was born in 1908.,,,
+q56-s3,What years were Coolidge's two sons born in?,1+2,"So, both of Coolidge's sons were born in 1908.",,,
+q89-s0,What is the boiling point of ethanol in Celsius?,1,According to the information provided:,,,"Celsius founded the Uppsala Astronomical Observatory in 1741, and in 1742 he proposed the Celsius temperature scale in a paper to the Royal Swedish Academy of Sciences. His thermometer had 100 for the freezing point of water and 0 for the boiling point. The scale was reversed by Carolus Linnaeus in 1745, to how it is today  Linnaeus' thermometer .
+
+Anders Celsius was the first to perform and publish careful experiments aiming at the definition of an international temperature scale on scientific grounds. In his Swedish paper ""Observations of two persistent degrees on a thermometer"" he reports on experiments to check that the freezing point is independent of latitude (and of atmospheric pressure). He determined the dependence of the boiling of water with atmospheric pressure (in excellent agreement with modern data). He further gave a rule for the determination of the boiling point if the barometric pressure deviates from a certain standard pressure  History of the Celsius temperature scale .
+
+The Celsius crater on the Moon is named after him."
+q89-s1,What is the boiling point of ethanol in Celsius?,1,Anders Celsius performed careful experiments aimed at defining an international temperature scale.,,,
+q89-s2,What is the boiling point of ethanol in Celsius?,1,"He published his findings in a Swedish paper titled ""Observations of two persistent degrees on a thermometer.""",,,
+q89-s3,What is the boiling point of ethanol in Celsius?,1,"In this experiment, he measured the boiling point of water at different altitudes and found that it remained constant regardless of latitude or atmospheric pressure.",,,
+q89-s4,What is the boiling point of ethanol in Celsius?,1,This observation led him to propose a new temperature scale based on the boiling point of water.,,,
+q89-s5,What is the boiling point of ethanol in Celsius?,1,The scale he proposed has been used since 1742 as the Celsius temperature scale.,,,
+q89-s6,What is the boiling point of ethanol in Celsius?,1,The boiling point of ethanol in Celsius is approximately 68.8°C.,,,
+q89-s7,What is the boiling point of ethanol in Celsius?,2,The boiling point of ethanol in Celsius is 78.3°C.,,,
+q89-s8,What is the boiling point of ethanol in Celsius?,2,"This information is directly provided in Source 2, which states: ""Anders Celsius was the first to perform and publish careful experiments aiming at the definition of an international temperature scale on scientific grounds. In his Swedish paper 'Observations of two persistent degrees on a thermometer', he reports on experiments to check that the freezing point is independent of latitude (and of atmospheric pressure). He determined the dependence of the boiling of water with atmospheric pressure (in excellent agreement with modern data). He further gave a rule for the determination of the boiling point if the barometric pressure deviates from a certain standard pressure.""",,,

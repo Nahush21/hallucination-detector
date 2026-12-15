@@ -3,6 +3,7 @@
     python scripts/evaluate.py --scorer hhem --data ragtruth
     python scripts/evaluate.py --scorer models/verifier-base --data aggrefact --exclude-ragtruth
     python scripts/evaluate.py --scorer nli --data ragtruth --limit 200      # quick CPU check
+    python scripts/evaluate.py --scorer hhem --limit 200 --balanced --top-k 3  # 200 + 200 per split, for error analysis
 
 --scorer: hhem | nli (off-the-shelf DeBERTa NLI) | minicheck-<variant> | alignscore or alignscore-large
 | lettuce (LettuceDetect)
@@ -18,6 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from halludet.calibration import apply_temperature, fit_temperature, plot_reliability
 from halludet.errors import error_breakdown, format_breakdown
 from halludet.eval.datasets import load_aggrefact
 from halludet.eval.harness import evaluate, format_table
@@ -68,20 +70,29 @@ def main():
     p.add_argument("--aggregate", choices=["max", "top2"], default="max",
                    help="combine chunk scores by max or by the mean of the two best")
     p.add_argument("--limit", type=int, help="random sample of N dev and N test examples")
+    p.add_argument("--balanced", action="store_true",
+                   help="with --limit: N supported + N unsupported per split, so rare errors have enough examples")
     p.add_argument("--out", default="results")
+    p.add_argument("--reliability", metavar="PNG",
+                   help="also fit temperature on dev and draw test reliability before/after it")
     a = p.parse_args()
 
     dev, test = load_data(a.data, a.data_dir, a.exclude_ragtruth)
     if a.limit:
         rng = random.Random(0)
-        dev, test = rng.sample(dev, min(a.limit, len(dev))), rng.sample(test, min(a.limit, len(test)))
+        if a.balanced:
+            sample = lambda xs: [e for y in (0, 1) for e in rng.sample([e for e in xs if e.label == y],
+                                                                        min(a.limit, sum(e.label == y for e in xs)))]
+        else:
+            sample = lambda xs: rng.sample(xs, min(a.limit, len(xs)))
+        dev, test = sample(dev), sample(test)
 
     if a.scorer == "claim-only":  # never reads the document, so there is nothing to chunk
         train = read_jsonl(Path(a.data_dir) / "train.jsonl")
         scorer = ClaimOnlyScorer([r["claim"] for r in train], [r["label"] for r in train])
     else:
         scorer = ChunkedScorer(make_scorer(a.scorer), top_k=a.top_k, aggregate=a.aggregate)
-    tag = f"-{a.data}" + (f"-n{a.limit}" if a.limit else "")
+    tag = f"-{a.data}" + (f"-n{a.limit}" if a.limit else "") + ("-bal" if a.balanced else "")
     scorer.name += tag
     result = evaluate(scorer, dev, test, out_dir=a.out, cache_dir=f"{a.out}/scores")
     print(format_table(result))
@@ -89,6 +100,13 @@ def main():
     threshold = best_threshold([e.label for e in dev], result["scores"]["dev"])
     print(f"\nError breakdown on test (single dev-tuned threshold {threshold:.3f}):")
     print(format_breakdown(error_breakdown(test, result["scores"]["test"], threshold)))
+
+    if a.reliability:
+        t = fit_temperature([e.label for e in dev], result["scores"]["dev"])
+        labels, raw = [e.label for e in test], result["scores"]["test"]
+        plot_reliability({"raw": (labels, raw), f"temperature {t:.2f} (fit on dev)": (labels, apply_temperature(raw, t))},
+                         a.reliability, title=f"{scorer.name}: test reliability")
+        print(f"\nwrote {a.reliability}")
 
 
 if __name__ == "__main__":

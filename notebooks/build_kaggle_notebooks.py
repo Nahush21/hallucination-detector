@@ -18,7 +18,8 @@ md, code = nbf.v4.new_markdown_cell, nbf.v4.new_code_cell
 
 
 def setup_cells(extra_pip=""):
-    files = sorted(ROOT.glob("halludet/**/*.py")) + sorted(ROOT.glob("scripts/*.py"))
+    # configs/ too: build_training_data.py needs configs/exclude_train_docs.json
+    files = sorted(ROOT.glob("halludet/**/*.py")) + sorted(ROOT.glob("scripts/*.py")) + sorted(ROOT.glob("configs/*.json"))
     dirs = sorted({str(p.relative_to(ROOT).parent) for p in files})
     cells = [code(f"!pip install -q pysbd {extra_pip}".strip()),
              md("## Write the project code (generated from the local repo)"),
@@ -40,13 +41,25 @@ def baselines_notebook():
            "**Gate:** each model's mean balanced accuracy should be within about 1 point of "
            "https://llm-aggrefact.github.io. If not, the harness has a bug.\n\n"
            "Scores are cached in `/kaggle/working/scores`, so a crashed run resumes."),
-        *setup_cells('"minicheck @ git+https://github.com/Liyan06/MiniCheck.git@main"'),
+        # MiniCheck pinned to a commit (its main branch can change under us)
+        *setup_cells('"minicheck @ git+https://github.com/Liyan06/MiniCheck.git@b58b9fa69acbd1015ec970fa65dd752413a053d2"'),
         md("## Load the data"),
         code("from halludet.eval.datasets import load_aggrefact\n"
              "from halludet.eval.harness import evaluate, format_table\n"
              "dev, test = load_aggrefact('dev'), load_aggrefact('test')\n"
              "print(len(dev), len(test))\n\n"
              "results = {}\n\n"
+             "# A pip install halfway through (LettuceDetect, bitsandbytes) must not swap these under\n"
+             "# the running session: already-imported modules would keep the old version and crash later.\n"
+             "import importlib.metadata as md\n"
+             "START = {p: md.version(p) for p in ('numpy', 'torch', 'transformers')}\n"
+             "print(START)\n\n"
+             "def check_versions():\n"
+             "    changed = {p: (v, md.version(p)) for p, v in START.items() if md.version(p) != v}\n"
+             "    if changed:\n"
+             "        raise RuntimeError(f'pip changed {changed}. Restart the session (Run -> Restart), run the '\n"
+             "                           'setup and data cells, then this cell again. Finished scores are cached '\n"
+             "                           'in /kaggle/working/scores, so nothing is lost.')\n\n"
              "def run(make_scorer):\n"
              "    import gc, torch\n"
              "    scorer = make_scorer()\n"
@@ -82,7 +95,8 @@ def baselines_notebook():
         md("## LettuceDetect\nTrained on RAGTruth, so only its non-RAGTruth datasets are a fair "
            "comparison (the summary below excludes RAGTruth for it). Sentence score = one minus "
            "the highest hallucination probability of any token."),
-        code("!pip install -q lettucedetect\n"
+        code("!pip install -q lettucedetect==0.2.3\n"
+             "check_versions()\n"
              "from halludet.scorers.lettuce import LettuceScorer\n"
              "run(LettuceScorer)"),
         md("## LLM judge: Qwen2.5-7B-Instruct, 4-bit\nP(\"Yes\") for \"Is the claim supported?\". "
@@ -90,6 +104,7 @@ def baselines_notebook():
            "(several GPU-hours over dev + test). It resumes from `/kaggle/working/scores` only "
            "once a whole split has finished, so run it in a session of its own and keep the output."),
         code("!pip install -q bitsandbytes\n"
+             "check_versions()\n"
              "from halludet.scorers.llm_judge import LLMJudgeScorer\n"
              "run(LLMJudgeScorer)"),
         md("## Summary\n`no-RAGTruth` averages over the other datasets: the fair column for "

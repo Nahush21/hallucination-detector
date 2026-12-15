@@ -53,7 +53,7 @@ By default it uses Vectara's HHEM-2.1-open with threshold 0.5. After training, u
 | `halludet/finetune.py` | Fine-tunes DeBERTa-v3 (from an NLI checkpoint) as a 2-class verifier |
 | `halludet/calibration.py` | Temperature scaling + threshold for a target precision |
 | `halludet/verifier.py` | The product: `Verifier(config).verify(documents, answer)` |
-| `halludet/errors.py` | Error breakdown by claim type (numbers, dates, negation, entities, long docs) |
+| `halludet/errors.py` | Error breakdown by claim type: number, date, negation, entity, table-derived, multi-chunk, long document, long claim |
 | `halludet/service.py` | FastAPI service: `POST /verify` (an answer, per sentence), `POST /score` ((document, claim) pairs, used by the harness through `scorers/http.py`), `GET /health` (the config it runs) |
 | `halludet/rag.py` | TF-IDF retrieval + small generator + verify → regenerate once → highlight/remove |
 | `scripts/` | Command-line steps (below) |
@@ -91,8 +91,10 @@ python scripts/build_training_data.py
 
 # 6. Chatbot before/after test (CPU)
 python scripts/eval_chatbot.py run --n 50 --config configs/verifier.json
-#    label each sentence 1/0 in results/chatbot_eval.csv, then:
-python scripts/eval_chatbot.py score results/chatbot_eval.csv
+python scripts/eval_chatbot.py sheets results/chatbot_eval.csv --out labels   # blind label sheets
+#    label labels/labels_main.csv (rules: docs/LABELLING_GUIDE.md); a second person labels labels_second.csv
+python scripts/eval_chatbot.py agree labels/labels_main.csv labels/labels_second.csv
+python scripts/eval_chatbot.py score labels/chatbot_run.csv --labels labels/labels_main.csv
 ```
 
 Quick CPU checks of any step: add `--limit N` to `evaluate.py`, `calibrate.py` or `train.py`.
@@ -103,10 +105,15 @@ Quick CPU checks of any step: add `--limit N` to `evaluate.py`, `calibrate.py` o
   tuned on dev and applied unchanged to test. Results average balanced accuracy per dataset, so
   RAGTruth (56% of LLM-AggreFact test) doesn't dominate.
 - **No leakage.** Train/dev are split by source document. Models trained on RAGTruth are
-  evaluated on LLM-AggreFact *without* its RAGTruth subset.
+  evaluated on LLM-AggreFact *without* its RAGTruth subset. That alone isn't enough: 19
+  AggreFact-CNN test documents (25 examples) are the same CNN articles as RAGTruth CNN/DM
+  training documents, just lowercased and tokenized. `scripts/check_leakage.py` finds them by
+  8-gram overlap, and the 28 matching training documents (dev + test) listed in
+  `configs/exclude_train_docs.json` are dropped from training. After that, no AggreFact or
+  RAGTruth test document overlaps the training data.
 - **Hard negatives stay a minority** (about 23% of training data, split evenly between number and
   negation edits), so the model can't learn "contains *not*" as a shortcut. A length-only
-  classifier scores 0.53 on dev, so there's no length shortcut either.
+  classifier scores 0.52 on dev, so there's no length shortcut either.
 - **RAGTruth's wording is a shortcut, so AggreFact is the main yardstick.** A TF-IDF model that
   reads only the claim, never the sources, scores 0.68 balanced accuracy on RAGTruth test
   sentences (mostly Data2txt: invented "romantic atmosphere" or "free wifi") but 0.53 on

@@ -1,6 +1,6 @@
 # Progress Checklist
 
-Tracks [Revised_Build_Plan.md](Revised_Build_Plan.md). Last updated **15 Dec 2026** (commit `2c3abda`).
+Tracks [Revised_Build_Plan.md](Revised_Build_Plan.md). Last updated **15 Dec 2026** (commit `9cb1c72`).
 
 **Rating** (how finished and proven each item is):
 
@@ -20,11 +20,11 @@ Tracks [Revised_Build_Plan.md](Revised_Build_Plan.md). Last updated **15 Dec 202
 
 | # | Task | Who | Unblocks |
 |---|---|---|---|
-| 1 | Confirm Kaggle / HF Hub / W&B accounts and add `HF_TOKEN` as a Kaggle secret | You | Everything on GPU |
+| 1 | Kaggle account ✅. Import the **regenerated** `01_baselines_kaggle.ipynb` (pre-flight fixes: punkt_tab, pinned MiniCheck/LettuceDetect, version guard); add `HF_TOKEN` secret + accept LLM-AggreFact terms once the HF limit resets | You | Everything on GPU |
 | 2 | Run `notebooks/01_baselines_kaggle.ipynb` on a T4 (HHEM + MiniCheck on LLM-AggreFact) and download the results JSON | You | **Week-1 gate**, table v0 |
 | ~~3~~ | ~~Add AlignScore scorer, GPU-memory logging and answer-completeness metric~~ ✅ done 15 Dec | Claude | |
-| 4 | Run `scripts/eval_chatbot.py run`, then label all 100 questions in `results/chatbot_eval.csv` | You | Defensible milestone |
-| 5 | Find a second labeller for 30–40 questions; run the agreement command | You | Defensible milestone |
+| 4 | Practice round (`labels/labels_practice.csv`) with the second labeller, then label `labels/labels_main.csv` blind, following `docs/LABELLING_GUIDE.md` | You | Defensible milestone |
+| 5 | Second labeller: practice round, then `labels/labels_second.csv` (36 questions) alone; then `eval_chatbot.py agree` | You | Defensible milestone |
 | 6 | Run `scripts/evaluate.py` on full baseline scores and look at the error breakdown | Claude + You | **Week-5 gate** |
 
 Don't spend GPU time on `02_train_kaggle.ipynb` until #2 and #6 pass.
@@ -35,11 +35,11 @@ Don't spend GPU time on `02_train_kaggle.ipynb` until #2 and #6 pass.
 
 | Phase | Avg rating | State |
 |---|---|---|
-| Week 0 Setup | 2.8 | Repo fine; accounts and licences unconfirmed |
-| Phase 1 Weeks 1–4 | 3.3 | Code is mostly there; **no full-scale results yet** |
-| Phase 2 Week 5 | 2.0 | Tagging code only |
-| Phase 3 Weeks 6–9 | 2.3 | Dataset done; hard negatives off-plan; nothing trained |
-| Phase 4 Weeks 10–12 | 1.0 | Not started |
+| Week 0 Setup | 3.8 | Kaggle account made, licences checked; HF token pending |
+| Phase 1 Weeks 1–4 | 3.4 | Code is mostly there; **no full-scale results yet** |
+| Phase 2 Week 5 | 2.8 | All 7 claim tags done; breakdown on real baseline scores still to run |
+| Phase 3 Weeks 6–9 | 2.6 | Dataset done; hard negatives off-plan; nothing trained |
+| Phase 4 Weeks 10–12 | 1.3 | Report skeleton drafted |
 
 ---
 
@@ -47,8 +47,8 @@ Don't spend GPU time on `02_train_kaggle.ipynb` until #2 and #6 pass.
 
 - [x] **5** Git repo inside the project folder, not the home directory
 - [x] **4** Disk rule: `data/`, `results/`, `models/` gitignored (raw RAGTruth is still on the laptop, but it's small)
-- [ ] **1** Kaggle, HF Hub and W&B accounts *(unverified; tick when confirmed)*
-- [ ] **1** Licences checked for RAGTruth, HaluEval, LLM-AggreFact sources, HHEM, MiniCheck
+- [ ] **2** Accounts: Kaggle ✅; HF Hub token + LLM-AggreFact terms pending (HF daily limit); W&B unconfirmed
+- [x] **4** Licences checked (`docs/LICENCES.md`): all fine for non-commercial use; LLM-AggreFact is CC BY-ND (no modified copies), keep RAGTruth-derived data private. *(confirm to make it 5)*
 
 ## Week 1: Evaluation harness (S1)
 
@@ -65,7 +65,7 @@ Don't spend GPU time on `02_train_kaggle.ipynb` until #2 and #6 pass.
 - [x] **4** DeBERTa NLI: 0.631 BAcc on 160 RAGTruth sentences (CPU)
 - [ ] **3** MiniCheck (DeBERTa / RoBERTa / Flan-T5)
 - [ ] **3** LettuceDetect (sentence score = 1 − worst token)
-- [ ] **3** AlignScore base/large: reference `nli_sp` inference reimplemented (the package no longer installs), official pinned checkpoints; chunking unit-tested, never run on real data
+- [x] **4** AlignScore base/large: reference `nli_sp` inference reimplemented (the package no longer installs), official pinned checkpoints. Base on CPU: sanity 10/10; 100 RAGTruth sentences AUROC 0.872, BAcc@0.5 0.780, 610 ms/claim. Faithfulness to the reference is checked against the leaderboard on Kaggle
 - [ ] **3** LLM judge, Qwen2.5-7B 4-bit: code done, never run, scores not cached to HF Hub
 - [ ] **3** Log latency and peak GPU memory per scorer (results JSON, score cache, `format_table`); GPU path runs for the first time on Kaggle
 - [ ] **2** Results table **v0**: only the CPU sample table in the README
@@ -85,26 +85,26 @@ Don't spend GPU time on `02_train_kaggle.ipynb` until #2 and #6 pass.
 - [x] **5** Parity test, service vs harness, within 0.001: **PASS** on 200 `/score` + 20 `/verify` examples, max diff 0.0; HTTP overhead +0.04 s/claim (HHEM, CPU)
 - [x] **4** Gradio demo: red sentences, best evidence chunk shown
 - [x] **4** RAG chatbot, policy: regenerate once, then highlight or remove
-- [ ] **3** 100-question test set (50 answerable, 25 number-heavy, 25 unanswerable): script ready, never run
+- [x] **4** 100-question test set (50 answerable, 25 number-heavy, 25 unanswerable): run on CPU with HHEM, 566 sentences; replies cut at the token limit are trimmed to whole sentences; blind sheets in `labels/`. Re-run with the final verifier later
 - [ ] **1** You label all 100
-- [ ] **2** Second labeller on 30–40 questions + Cohen's kappa (code ✓, no labeller yet)
+- [ ] **3** Second labeller on 36 questions + Cohen's kappa: blind sheets (`eval_chatbot.py sheets`), `docs/LABELLING_GUIDE.md`, practice round, sid-based `agree`; no labeller yet
 - [ ] **3** Measure with vs without verifier: unsupported rate, wrongly removed, latency, answer completeness (gold-answer recall: alone / shown / unflagged): all coded, never run
 - [ ] **1** ✅ **MILESTONE:** first headline sentence written with real numbers
 
 ## Week 5: Error analysis
 
-- [x] **4** Claim tagging: number, date, entity, negation, long document (`halludet/errors.py`, tested)
-- [ ] **2** Tags still missing: table-derived, multi-chunk reasoning
+- [x] **5** Claim tagging: number, date, entity, negation, long document, long claim (`halludet/errors.py`, tested; all tags run on 31k real test claims in 24 s)
+- [x] **5** Table-derived (JSON short values, infobox / table rows) and multi-chunk (≥20% of the claim's words only outside its best 400-token chunk) tags; spot-checked on real claims: 55% of RAGTruth Data2txt and 9% of ClaimVerify are table-derived, 0–8% multi-chunk
 - [ ] **2** Baseline errors broken down by tag: only a stress test so far (HHEM catches 44% of number edits vs 83% of negation edits)
 - [ ] **1** One-paragraph problem statement: "Off-the-shelf detectors miss X"
 - [ ] **1** **GATE:** clear gap → Phase 3; no gap → skip to week 10
 
 ## Week 6: Training dataset (S4)
 
-- [x] **5** RAGTruth train → 41.9k train / 10.9k dev / 18.5k test sentences; split by document
+- [x] **5** RAGTruth train → 41.4k train / 11.0k dev / 18.5k test sentences; split by document
 - [x] **5** Zero documents shared between train and test
-- [x] **5** Shortcut checks: length-only 0.53 (fine), claim-only TF-IDF 0.68 on RAGTruth → AggreFact made the main measure
-- [ ] **2** Hash-based overlap check against the **LLM-AggreFact** test set (only checked against RAGTruth test)
+- [x] **5** Shortcut checks: length-only 0.52 (fine), claim-only TF-IDF 0.68 on RAGTruth → AggreFact made the main measure
+- [x] **5** Leakage check vs LLM-AggreFact dev/test + RAGTruth test (`scripts/check_leakage.py`, 8-gram overlap): found 19 AggreFact-CNN test docs = RAGTruth CNN/DM training articles; 28 training docs dropped (`configs/exclude_train_docs.json`); re-check: 0 leaked
 - [ ] **1** HaluEval QA, only if it passes the shortcut checks *(optional)*
 
 ## Week 7: Targeted hard negatives (S5)
@@ -125,7 +125,7 @@ Don't spend GPU time on `02_train_kaggle.ipynb` until #2 and #6 pass.
 - [ ] **1** DeBERTa-v3-large trained once with the best base config
 - [x] **4** Temperature scaling + threshold for target precision (HHEM ECE 0.19 → 0.14 on CPU sample)
 - [ ] **2** Aggregation: max / top2 ✓, logistic regression over top-3 ✗
-- [ ] **1** Reliability diagram
+- [ ] **3** Reliability diagram: `calibration.plot_reliability` + `evaluate.py --reliability` (before/after temperature fit on dev), tested; real diagram pending
 
 ## Week 10: Swap in the trained model
 
@@ -141,5 +141,5 @@ Don't spend GPU time on `02_train_kaggle.ipynb` until #2 and #6 pass.
 
 ## Week 12: Report and viva
 
-- [ ] **1** Report: problem → baselines → error analysis → fix → system results → limitations
-- [ ] **1** Prepared answers: "Why not HHEM/MiniCheck?", "What's novel?", "How do you know the labels are right?", "What if retrieval was wrong?"
+- [ ] **2** Report: problem → baselines → error analysis → fix → system results → limitations. Skeleton in `docs/REPORT.md` with settled sections written, results as [RESULT] placeholders
+- [ ] **2** Prepared answers: "Why not HHEM/MiniCheck?", "What's novel?", "How do you know the labels are right?", "What if retrieval was wrong?" (drafted in the report appendix; need results)

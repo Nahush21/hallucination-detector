@@ -35,10 +35,9 @@ class AlignScoreScorer:
         from huggingface_hub import hf_hub_download
         from transformers import AutoConfig, AutoTokenizer, RobertaModel
 
-        try:
-            nltk.data.find("tokenizers/punkt_tab")
-        except LookupError:
-            nltk.download("punkt_tab", quiet=True)
+        from .base import ensure_nltk_punkt
+
+        ensure_nltk_punkt()
         self.sent_tokenize = nltk.tokenize.sent_tokenize
 
         backbone = f"roberta-{size}"

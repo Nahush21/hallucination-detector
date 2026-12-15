@@ -1,6 +1,9 @@
 """Build sentence-level train/dev/test files from RAGTruth (+ rule-based hard negatives).
 
     python scripts/build_training_data.py --ragtruth data/ragtruth --out data/train
+
+Training documents listed in configs/exclude_train_docs.json (written by
+scripts/check_leakage.py: same articles as LLM-AggreFact test documents) are dropped first.
 """
 import argparse
 import json
@@ -42,12 +45,22 @@ def main():
     p.add_argument("--neg-ratio", type=float, default=0.1,
                    help="synthetic negatives / real examples; 0.1 makes them about a quarter of the balanced set")
     p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--exclude-docs", default="configs/exclude_train_docs.json",
+                   help="JSON with a doc_ids list of training documents to drop; '' to drop none")
     a = p.parse_args()
+    if a.exclude_docs and not Path(a.exclude_docs).exists():
+        sys.exit(f"{a.exclude_docs} not found: without it, training keeps documents that leak into "
+                 "LLM-AggreFact test (pass --exclude-docs '' to build without exclusions on purpose)")
 
     responses = _read_jsonl(Path(a.ragtruth) / "response.jsonl")
     sources = _read_jsonl(Path(a.ragtruth) / "source_info.jsonl")
     train_all, train_docs = ragtruth_sentences(responses, sources, "train")
     test, test_docs = ragtruth_sentences(responses, sources, "test")
+    if a.exclude_docs:
+        excluded = set(json.loads(Path(a.exclude_docs).read_text())["doc_ids"])
+        train_all = [r for r in train_all if r["doc_id"] not in excluded]
+        train_docs = {d: t for d, t in train_docs.items() if d not in excluded}
+        print(f"dropped {len(excluded)} training documents listed in {a.exclude_docs}")
 
     train, dev = split_by_doc(train_all, dev_fraction=0.1, seed=a.seed)
     train = balance(train + hard_negatives(train, a.neg_ratio, a.seed), a.seed)

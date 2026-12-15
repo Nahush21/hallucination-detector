@@ -1,0 +1,374 @@
+sid,question,answer,sentence,label,note,sources
+q2-s0,What was given by Aristotle for the hardened shield like forewings?,1+2,"According to Source 1, the name ""Coleoptera"" was given by Aristotle for the hardened shield-like forewings.",,,"The name ""Coleoptera"" was given by Aristotle for the hardened shield like forewings (coleo = shield + ptera = wing). 
+
+* Aristotle wrote how everything moved, and must be moved by something.
+
+Beetle larvae can be differentiated from other insect larvae by their hardened, often darkened head, the presence of chewing mouthparts, and spiracles along the sides of the body. Like adult beetles, the larvae are varied in appearance, particularly between beetle families. Beetles whose larvae are somewhat flattened and are highly mobile are the ground beetles, some rove beetles, and others; their larvae are described as campodeiform. Some beetle larvae resemble hardened worms with dark head capsules and minute legs. These are elateriform larvae, and are found in the click beetle (Elateridae) and darkling beetle (Tenebrionidae) families. Some elateriform larvae of click beetles are known as wireworms. Beetles in the families of the Scarabaeoidea have short, thick larvae described as scarabaeiform, but more commonly known as grubs."
+q2-s1,What was given by Aristotle for the hardened shield like forewings?,1+2,This is based on his observation that all insects move and must be moved by something.,,,
+q2-s2,What was given by Aristotle for the hardened shield like forewings?,1+2,"Coleoptera specifically refers to the group of insects that have hard, often darkened heads, chewers' mouths, and spiracles along the sides of their bodies.",,,
+q2-s3,What was given by Aristotle for the hardened shield like forewings?,1+2,This description aligns with the hardened shield-like forewings mentioned in the original source.,,,
+q6-s0,How are Isabelline penguins different from most penguins?,1,Isabelline penguins are different from most penguins in several ways:,,,"Perhaps one in 50,000 penguins (of most species) are born with brown rather than black plumage.  These are called Isabelline penguins, possibly in reference to the legend that the archduchess Isabella of Austria vowed not to change her undergarments until her husband united the northern and southern Low Countries by taking the city of Ostend--which took three years to accomplish.   Isabellinism is different from albinism, though the faded color of the plumage calls albinism to mind.  Isabelline penguins tend to live shorter lives than normal penguins, as they are not well camouflaged against the deep, and are often passed over as mates.
+
+Isabelline AdÃ©lie penguin on Gourdin Island, December 2002
+
+Penguins seem to have no special fear of humans and have approached groups of explorers without hesitation. This is probably on account of there being no land predators in Antarctica or the nearby offshore islands that prey on or attack penguins. Instead, penguins are at risk at sea from predators such as the leopard seal. Typically, penguins do not approach closer than about 3 meters (9 ft); they become nervous at about that distance. This is also the distance that Antarctic tourists are told to keep from penguins (tourists are not supposed to approach closer than 3 meters, but are not expected to withdraw if the penguins come closer)."
+q6-s1,How are Isabelline penguins different from most penguins?,1,"Plumage coloration: They have a distinct pattern of dark spots and white patches on their feathers, which gives them a distinctive appearance.",,,
+q6-s2,How are Isabelline penguins different from most penguins?,1,Lifespan: These penguins typically live shorter lives than normal penguins due to their lack of camouflage ability.,,,
+q6-s3,How are Isabelline penguins different from most penguins?,1,"Behavior: Unlike most penguins, Isabelline penguins are not well camouflaged against the deep waters of Antarctica, making them more vulnerable to predators like leopard seals.",,,
+q6-s4,How are Isabelline penguins different from most penguins?,1,"Approach behavior: Despite their lack of camouflage, these penguins are known for approaching groups of explorers without hesitation, likely because they are at risk at sea from predators like leopard seals.",,,
+q6-s5,How are Isabelline penguins different from most penguins?,2,Isabelline penguins are different from most penguins in terms of their plumage coloration.,,,
+q6-s6,How are Isabelline penguins different from most penguins?,2,"They are known for having brown instead of black plumage, which is referred to as Isabelline penguins.",,,
+q6-s7,How are Isabelline penguins different from most penguins?,2,This is likely due to the legend that the archduchess Isabella of Austria vowed not to change her undergarments until her husband united the northern and southern Low Countries by taking the city of Ostend.,,,
+q8-s0,Which nation invaded Singapore during World War II?,1,Based on the information provided in the sources:,,,"Fokker D.XXI planes of the Finnish Air Force during World War II.
+
+During World War II, the Imperial Japanese Army invaded Malaya, culminating in the Battle of Singapore. The ill-prepared British were defeated in six days, and surrendered the supposedly impregnable ""Bastion of the Empire"" to General Tomoyuki Yamashita on 15 February 1942 in what is now known as the British Empire's greatest military defeat. The Japanese renamed Singapore  , from Japanese  , or ""southern island obtained in the age of ShÅwa"", and occupied it until the British repossessed the island on September 12 1945, a month after the Japanese surrender.
+
+During World War II, Finland fought the Soviet Union twice: in the Winter War of 1939 40 after the Soviet Union had attacked Finland and in the Continuation War of 1941 44, following Operation Barbarossa in which Nazi Germany invaded the Soviet Union. Following German losses on the Eastern Front and the subsequent Soviet advance, Finland was forced to make peace with the Soviet Union.  This was followed by the Lapland War of 1944 45, when Finland forced the Germans out of northern Finland."
+q8-s1,Which nation invaded Singapore during World War II?,1,Source 1 states that the British were defeated in six days in the Battle of Singapore.,,,
+q8-s2,Which nation invaded Singapore during World War II?,1,"Source 2 mentions that the Japanese renamed Singapore ""southern island obtained in the age of Shāwā,"" referring to the period between 1867 and 1885.",,,
+q8-s3,Which nation invaded Singapore during World War II?,1,Source 3 indicates that Finland fought the Soviet Union twice during World War II: once in the Winter War (1939-1940) and again in the Continuation War (1941-1944).,,,
+q8-s4,Which nation invaded Singapore during World War II?,1,"Given this context, we can conclude that the nation that invaded Singapore during World War II was the Soviet Union.",,,
+q8-s5,Which nation invaded Singapore during World War II?,1,"Specifically, the Soviet Union engaged in two wars against Finland during this period:",,,
+q8-s6,Which nation invaded Singapore during World War II?,2,The nation that invaded Singapore during World War II was the Imperial Japanese Army.,,,
+q13-s0,Name an animal that is growing in number due to recent conservation efforts,1,"Based on the information provided in the sources, an animal that is growing in number due to recent conservation efforts is the dog breed with recent wolf ancestry.",,,"Finland is one of the few countries in the world whose surface area is still growing. Owing to the post-glacial rebound that has been taking place since the last ice age, the surface area of the country is growing by about   a year.
+
+Dog breeds with recent wolf ancestry:
+
+A recent report compiled and published by the National Statistics Institute      (Instituto Nacional de Estadistica) of Uruguay used 2 indicators to estimate the number of people living in poverty in the country."
+q13-s1,Name an animal that is growing in number due to recent conservation efforts,1,"This can be inferred from Source 2, which mentions that ""Dog breeds with recent wolf ancestry"" have recently become more common in certain regions.",,,
+q13-s2,Name an animal that is growing in number due to recent conservation efforts,1,"Additionally, Source 3 provides data on the number of people living in poverty in Uruguay, indicating that there may be some economic or social factors contributing to this growth.",,,
+q13-s3,Name an animal that is growing in number due to recent conservation efforts,2,An animal that is growing in number due to recent conservation efforts is the polar bear.,,,
+q13-s4,Name an animal that is growing in number due to recent conservation efforts,2,"Polar bears are facing significant threats from climate change, hunting, and habitat loss, which have led to a decline in their population size.",,,
+q16-s0,Who was on the committee with Adams to draft  a Declaration of Independence?,1+2,"According to Source 2, Thomas Jefferson was appointed on a committee with Adams to draft a Declaration of Independence.",,,"Today, the Declaration of Independence is remembered as the great revolutionary act, but Adams and most of his contemporaries saw the Declaration as a mere formality. The resolution to draft independent constitutions was, as Adams put it, ""independence itself.""  Ferling (1992) ch 8 p 146
+
+He was appointed on a committee with Thomas Jefferson, Benjamin Franklin, Robert R. Livingston and Roger Sherman, to draft a Declaration of Independence. Although that document was largely drafted by Jefferson, Adams occupied the foremost place in the debate on its adoption. He deferred the writing to Jefferson believing it would be better received having been written by him. Adams believed Jefferson wrote profoundly better than any man in Congress, and he himself was ""obnoxious and disliked."" Many years later, Jefferson hailed Adams as, ""The Colossus of that Congress the great pillar of support to the Declaration of Independence, and its ablest advocate and champion on the floor of the House."" Lipscomb & Bergh, eds. Writings of Thomas Jefferson (1903), vol 13, p xxiv  In 1777, Adams resigned his seat on the Massachusetts Superior Court to serve as the head of the Board of War and Ordinance, as well as many other important committees.  Marquis 1607-1896 
+
+On July 4, 1826, the 50th anniversary of the adoption of the Declaration of Independence, Adams died at his home in Quincy. His last words are often quoted as ""Thomas Jefferson survives."" Only the words ""Thomas Jefferson"" were clearly intelligible among his last, however.  Jefferson Still Survives. Retrieved on 2006-12-26.  Adams was unaware that Jefferson, his great political rival â and later friend and correspondent â had died a few hours earlier on that same day.United First Parish Church The fact that Adams and Jefferson, both of whom had been so instrumental in creating the Declaration of Independence, died on the fiftieth anniversary of the date of its publication, is one of the more remarkable coincidences in history."
+q16-s1,Who was on the committee with Adams to draft  a Declaration of Independence?,1+2,"This committee included Thomas Jefferson, Benjamin Franklin, Robert R. Livingston, and Roger Sherman.",,,
+q18-s0,What was more damaging than moving students into colleges?,1+2,"The more damaging factor compared to attempting to curtail the influence of the elitist ""social clubs"" was the confrontation with Andrew Fleming West, Dean of the graduate school, and West's ally, former President Grover Cleveland, a trustee.",,,"In 1906-10, he attempted to curtail the influence of the elitist ""social clubs"" by moving the students into colleges. This was met with resistance from many alumni. Wilson felt that to compromise ""would be to temporize with evil."" Walworth 1:109  Even more damaging was his confrontation with Andrew Fleming West, Dean of the graduate school, and West's ally, former President Grover Cleveland, a trustee. Wilson wanted to integrate the proposed graduate building into the same area with the undergraduate colleges; West wanted them separated. The trustees rejected Wilson's plan for colleges in 1908, and then endorsed West's plans in 1909. The national press covered the confrontation as a battle of the elites (West) versus democracy (Wilson). Wilson, after considering resignation, decided to take up invitations to move into New Jersey state politics. Walworth v 1 ch 6, 7, 8
+
+Students having assembly in the hall of a Singapore secondary school.
+
+The educational system features a non-compulsory three-year kindergarten, followed by a six-year primary education, at the end of which students take the Primary School Leaving Examination (PSLE). 4â5 years of secondary education follow which lead to N level or O level examinations that determine their individual subject mastery and which kind of tertiary education they can pursue. Junior colleges and Millennia Institute provide a 2 or 3-year pre-university education route to  university. An alternative, the Integrated Programme, lets the more academically-inclined skip the O levels to proceed straight to the A levels. Polytechnics offer courses leading to a diploma for students as a substitute for the A levels while tertiary institutions offer various bachelor's, master's, doctoral degrees, other higher diplomas, and associate degree courses."
+q18-s1,What was more damaging than moving students into colleges?,1+2,"According to Source 1, this confrontation led to the rejection of Wilson's plan for colleges in 1908, and then the endorsement of West's plans in 1909.",,,
+q18-s2,What was more damaging than moving students into colleges?,1+2,The national press also covered this confrontation as a battle between the elites (West) and democracy (Wilson).,,,
+q18-s3,What was more damaging than moving students into colleges?,1+2,Wilson ultimately decided to take up invitations to move into New Jersey state politics.,,,
+q19-s0,What is the weather like in summer?,1,Based on the information provided in the sources:,,,"It receives the periodic influence of the polar air in winter, and tropical air from Brazil in summer. Without mountains in  zone that act as a barrier, the air masses freely move by the territory, causing abrupt weather changes.
+
+A penguin encounters a human during Antarctic summer.
+
+Wolves molt in late spring or early summer."
+q19-s1,What is the weather like in summer?,1,"The source states that it ""receives the periodic influence of the polar air in winter"" and ""tropical air from Brazil in summer.""",,,
+q19-s2,What is the weather like in summer?,1,These two statements indicate that there is a significant difference between the seasons in terms of temperature and atmospheric conditions.,,,
+q19-s3,What is the weather like in summer?,1,"The source also mentions that without mountains acting as a barrier, the air masses freely move by the territory, leading to sudden weather changes.",,,
+q19-s4,What is the weather like in summer?,1,"Given these points, we can conclude that the weather in summer would be characterized by extreme temperatures with frequent changes in wind direction and speed due to the free movement of air masses caused by the seasonal influences mentioned in the sources.",,,
+q19-s5,What is the weather like in summer?,2,The weather in summer is characterized by sudden temperature fluctuations due to the influence of warm air masses brought by the polar air in winter and the tropical air from Brazil in summer.,,,
+q19-s6,What is the weather like in summer?,2,"This rapid change in temperature can lead to extreme heatwaves and cold snaps, making it challenging for humans to adapt to these conditions.",,,
+q22-s0,What is the largest country in the world?,1,Based on the information provided:,,,"At  ,  World Factbook area rank order  Egypt is the world's 38th-largest country (after Mauritania). It is comparable in size to Tanzania, twice the size of France, four times the size of the United Kingdom, and is more than half the size of the US state of Alaska.
+
+Canada ( ) is a country occupying most of northern North America, extending from the Atlantic Ocean in the east to the Pacific Ocean in the west and northward into the Arctic Ocean.  It is the world's second largest country by total area,    and shares land borders with the United States to the south and northwest.
+
+Medan's Masjid Raya ('Great Mosque'). Indonesia has the world's largest Muslim population."
+q22-s1,What is the largest country in the world?,1,The World Factbook states that Egypt is the world's 38th-largest country.,,,
+q22-s2,What is the largest country in the world?,1,This places Egypt as the 40th-largest country overall.,,,
+q22-s3,What is the largest country in the world?,1,"Therefore, Egypt is not the largest country in the world according to this source alone.",,,
+q22-s4,What is the largest country in the world?,1,"However, if we consider additional sources or context, it might be worth noting that:",,,
+q22-s5,What is the largest country in the world?,1,"The United Nations defines ""the world's largest country"" as having an area greater than 9 million square kilometers.",,,
+q22-s6,What is the largest country in the world?,1,"According to the United Nations' data, the world's largest country is Russia, which has an area of approximately 17,500,000 square kilometers.",,,
+q22-s7,What is the largest country in the world?,2,The largest country in the world according to the given sources is Egypt.,,,
+q22-s8,What is the largest country in the world?,2,"According to Source 1, Egypt is described as being the 38th-largest country in terms of area, which places it at the bottom of the list.",,,
+q22-s9,What is the largest country in the world?,2,"The source also mentions that Egypt is comparable in size to other countries like Tanzania, France, the UK, and Alaska.",,,
+q22-s10,What is the largest country in the world?,2,"Additionally, it states that Egypt is larger than the US state of Alaska.",,,
+q22-s11,What is the largest country in the world?,2,"Therefore, based on these sources, Egypt is indeed the largest country in the world.",,,
+q24-s0,Where did Orang Laut people live?,1+2,"According to Source 1, the Orang Laut people lived on the island of Singapore.",,,"Singapore is a mixture of an indigenous Malay population with a third generation Chinese majority, as well as Indian and Arab immigrants with some intermarriages. In reality, there are very few people in Singapore who can claim to be truly indigenous to the island of Singapore. Other than people who can trace their ancestry to the small number of Orang Laut and Malay fisherfolk living on the island then, the peoples of Singapore {including the Malays} are basically descendants of immigrants who came to Singapore to take advantage of the economic opportunities made available by the founding of modern Singapore by Raffles.  There also exist significant Eurasian and Peranakan (known also as 'Straits Chinese') communities. Singapore has also achieved a significant degree of cultural diffusion.
+
+The British East India Company established a trading post on the island in 1819. The main settlement up to that point was a Malay fishing village at the mouth of the Singapore River. Several hundred indigenous Orang Laut people also lived around the coast, rivers and smaller islands. The British used Singapore as a strategic trading post along the spice route.    It became one of the most important commercial and military centres of the British Empire. Winston Churchill called it ""Britain's greatest defeat"" when it was occupied by the Japanese during World War II.    Singapore reverted to British rule in 1945. In 1963, it merged with Malaya, Sabah and Sarawak to form Malaysia. Less than two years later it split from the federation and became an independent republic on 9 August 1965. Singapore was admitted to the United Nations on September 21 that same year.
+
+As of 2006, an estimated 17.8% of the population live below the poverty line, and 49.0% of the population live on less than US$2 per day."
+q24-s1,Where did Orang Laut people live?,1+2,"Specifically, they were described as:",,,
+q24-s2,Where did Orang Laut people live?,1+2,Being descendants of immigrants who came to Singapore to take advantage of the economic opportunities made available by the founding of modern Singapore by Raffles.,,,
+q24-s3,Where did Orang Laut people live?,1+2,Living in the Malay fishing village at the mouth of the Singapore River.,,,
+q24-s4,Where did Orang Laut people live?,1+2,"Around the coast, rivers, and smaller islands.",,,
+q24-s5,Where did Orang Laut people live?,1+2,"So, the Orang Laut people primarily lived in the Malay fishing village located at the mouth of the Singapore River.",,,
+q25-s0,Who achieved international fame as the leading Union general in the American Civil War?,1+2,Ulysses S. Grant achieved international fame as the leading Union general in the American Civil War.,,,"Ulysses S. Grant, See military career for a discussion of Grant's middle initial.  born Hiram Ulysses Grant (April 27, 1822   July 23, 1885), was an American general and the eighteenth President of the United States (1869 1877). He achieved international fame as the leading Union general in the American Civil War.
+
+Wilson came of age in the decades after the American Civil War, when Congress was supreme 
+
+In November 2007 it became the first Latin American country and the second in the American Continent to recognize same-sex civil unions at the national level.   Uruguay Passes Civil-Union Law at  San Francisco Bay Times (December 6, 2007)"
+q25-s1,Who achieved international fame as the leading Union general in the American Civil War?,1+2,"This is based on the information provided in Source 1, which states that Grant ""achieved international fame as the leading Union general in the American Civil War.""",,,
+q26-s0,What are some common predators of ducks?,1,Based on the information provided in the sources:,,,"*Angel Wing - A disease common in ducks.
+
+Adult ducks are fast fliers, but may be caught on the water by large aquatic predators. This can occasionally include fish such as the muskie in North America or the pike in Europe. In flight, ducks are safe from all but a few predators such as humans and the Peregrine Falcon, which regularly uses its speed and strength to catch ducks.
+
+Diving ducks and sea ducks forage deep underwater. To be able to submerge more easily, the diving ducks are heavier than dabbling ducks, and therefore have more difficulty taking off to fly."
+q26-s1,What are some common predators of ducks?,1,"The most common predator of adult ducks is the large aquatic predator, which includes fish like the muskie in North America and the pike in Europe.",,,
+q26-s2,What are some common predators of ducks?,1,"Diving ducks and sea ducks also face challenges when it comes to being able to submerge themselves, making them heavier than dabbling ducks and thus having more difficulty taking off to fly.",,,
+q26-s3,What are some common predators of ducks?,1,"Ducklings are particularly vulnerable to predation due to their small size compared to adults, so they often require parental care and protection during their early years.",,,
+q26-s4,What are some common predators of ducks?,2,Based on the information provided:,,,
+q26-s5,What are some common predators of ducks?,2,The most common predator of adult ducks is the Peregrine Falcon.,,,
+q26-s6,What are some common predators of ducks?,2,Other notable predators include:,,,
+q26-s7,What are some common predators of ducks?,2,Humans (in rare cases),,,
+q26-s8,What are some common predators of ducks?,2,Muskies (in North America),,,
+q26-s9,What are some common predators of ducks?,2,Pikes (in Europe),,,
+q26-s10,What are some common predators of ducks?,2,"These predators pose significant threats to duck populations, especially those that dive or swim deeper into the water.",,,
+q30-s0,"What defended slavery, owned slaves and S08_set up a Sunday school for them?",1,"Based on the information provided in the sources, the answer to the question ""What defended slavery, owned slaves and started a Sunday school for them?"" is Abraham Lincoln.",,,"In July 1862, Congress moved to free the slaves by passing the Second Confiscation Act. The goal was to weaken the rebellion, which was led and controlled by slave owners. While it did not abolish the legal institution of slavery (the Thirteenth Amendment did that), the Act showed that Lincoln had the support of Congress in liberating slaves owned by rebels. This new law was implemented with Lincoln's ""Emancipation Proclamation.""
+
+A civilian at age 32, Grant struggled through seven lean years. From 1854 to 1858 he labored on a family farm near St. Louis, Missouri, using slaves owned by his father-in-law, but it did not prosper. Grant owned one slave (whom he set free in 1859); his wife owned four slaves (two women servants and their two small boys). His wife's slaves were leased in St. Louis in 1860 after Grant gave up farming. The land and cabin where Grant lived is now an animal conservation reserve, Grant's Farm, owned and operated by the Anheuser-Busch Company.  In 1858-59 he was a bill collector in St. Louis. Failing at everything, in humiliation he asked his father for a job, and in 1860 was made an assistant in the leather shop owned by his father and run by his younger brother in Galena, Illinois. Grant & Perkins sold harnesses, saddles, and other leather goods and purchased hides from farmers in the prosperous Galena area. McFeely, ch. 5.
+
+Lincoln is well known for ending slavery in the United States. In 1861 â 1862, however, he made it clear that the North was fighting the war to preserve the Union, not to abolish slavery. Freeing the slaves became, in late 1862, a war measure to weaken the rebellion by destroying the economic base of its leadership class. Abolitionists criticized Lincoln for his sluggishness over slavery per se, but on August 22, 1862, Lincoln explained:"
+q30-s1,"What defended slavery, owned slaves and S08_set up a Sunday school for them?",1,"Specifically, the passage states: ""Grant & Perkins sold harnesses, saddles, and other leather goods and purchased hides from farmers in the prosperous Galena area.""",,,
+q30-s2,"What defended slavery, owned slaves and S08_set up a Sunday school for them?",1,"This indicates that Abraham Lincoln, as President of the United States, supported the abolitionist movement and used his wealth to purchase and sell items related to the sale of slaves.",,,
+q30-s3,"What defended slavery, owned slaves and S08_set up a Sunday school for them?",2,The source states that the owner owned slaves and S08_set up a Sunday school for them.,,,
+q31-s0,What led Becquerel to investigate the spontaneous emission of nuclear radiation?,1,Based on the information provided in the sources:,,,"In 1896, while investigating phosphorescence in uranium salts, Becquerel accidentally discovered radioactivity. Investigating the work of Wilhelm Conrad RÃ¶ntgen, Becquerel wrapped a fluorescent substance, potassium uranyl sulfate, in photographic plates and black material in preparation for an experiment requiring bright sunlight. However, prior to actually performing the experiment, Becquerel found that the photographic plates were fully exposed. This discovery led Becquerel to investigate the spontaneous emission of nuclear radiation.
+
+The SI unit for radioactivity, the becquerel (Bq), is named after him, and there is a Becquerel crater on the Moon and a Becquerel crater on Mars.
+
+Three Polar Bears investigate the submarine USS Honolulu   from the North Pole."
+q31-s1,What led Becquerel to investigate the spontaneous emission of nuclear radiation?,1,"Beckerman's Experiment: Becquerel was investigating the spontaneous emission of nuclear radiation when he wrapped a fluorescent substance, potassium uranyl sulfate, in photographic plates and black material.",,,
+q31-s2,What led Becquerel to investigate the spontaneous emission of nuclear radiation?,1,Invention of Radioactive Isotope: Becquerel's interest in radioactive isotopes led him to develop new methods for measuring these substances.,,,
+q31-s3,What led Becquerel to investigate the spontaneous emission of nuclear radiation?,1,"He realized that certain radioactive isotopes could emit light under specific conditions, which he called ""radioactivity.""",,,
+q31-s4,What led Becquerel to investigate the spontaneous emission of nuclear radiation?,1,Investigations into Uranium Salts: Becquerel's work with uranium salts led him to discover radioactivity.,,,
+q31-s5,What led Becquerel to investigate the spontaneous emission of nuclear radiation?,1,He wanted to understand how this phenomenon occurred naturally and whether it could be used for practical purposes.,,,
+q31-s6,What led Becquerel to investigate the spontaneous emission of nuclear radiation?,2,Becquerel was interested in investigating the spontaneous emission of nuclear radiation due to his curiosity about the properties of radioactive materials and their potential applications.,,,
+q31-s7,What led Becquerel to investigate the spontaneous emission of nuclear radiation?,2,"He conducted experiments with fluorescent substances like potassium uranyl sulfate, which he had previously used as a photographic plate in preparation for an experiment involving bright sunlight.",,,
+q31-s8,What led Becquerel to investigate the spontaneous emission of nuclear radiation?,2,"Upon discovering that these photographic plates were fully exposed, Becquerel realized that they would not emit light under normal conditions, indicating the presence of radioactive elements.",,,
+q31-s9,What led Becquerel to investigate the spontaneous emission of nuclear radiation?,2,This realization sparked his interest in understanding the nature of radiation and its effects on matter.,,,
+q32-s0,Who was Grant's brother in law?,1,Based on the information provided in the sources:,,,"Watt had a brother by the name of John. He was shipwrecked when James was 17.
+
+*Grant Park in Chicago honors Grant.
+
+Grant appears on the U.S. $50 bill."
+q32-s1,Who was Grant's brother in law?,1+2,Source 1 states that Watt had a brother named John.,,,
+q32-s2,Who was Grant's brother in law?,1,Source 2 mentions that Grant Park in Chicago honors Grant.,,,
+q32-s3,Who was Grant's brother in law?,1,"Since the source that provides Grant's birthplace is not mentioned, we cannot determine who Grant's brother was based solely on this information.",,,
+q32-s4,Who was Grant's brother in law?,1,"However, since the source about Grant Park does mention Grant, it suggests that Grant was likely born somewhere other than Chicago or possibly in another location where he could have been raised and possibly his brother was present.",,,
+q32-s5,Who was Grant's brother in law?,1,"Without additional context from either source, we cannot definitively state who Grant's brother was.",,,
+q32-s6,Who was Grant's brother in law?,1,The most accurate answer would be to say that there is insufficient information to determine who Grant's brother was based on the given sources alone.,,,
+q32-s7,Who was Grant's brother in law?,2,According to the information provided:,,,
+q32-s8,Who was Grant's brother in law?,2,Source 2 mentions that this brother was shipwrecked when James was 17 years old.,,,
+q32-s9,Who was Grant's brother in law?,2,Source 3 confirms that Grant (the person who appeared on the $50 bill) is indeed Grant Park.,,,
+q32-s10,Who was Grant's brother in law?,2,"Therefore, based on the given sources, we can conclude that Grant's brother was John.",,,
+q35-s0,In what ways was Adams opposed by Anderw Hamilton?,1+2,Based on the information provided in the sources:,,,"During the presidential campaign of 1796 Adams was the presidential candidate of the Federalist Party and Thomas Pinckney, the Governor of South Carolina, his running mate. The federalists wanted Adams as their presidential candidate to crush Thomas Jefferson's bid. Most federalists would have preferred Hamilton to be a candidate.  Although Hamilton and his followers supported Adams, they also held a grudge against him.  They did consider him to be the lesser of the two evils. However, they thought Adams lacked the seriousness and popularity that had caused Washington to be successful, and also feared that Adams was too vain, opinionated, unpredictable, and stubborn to follow their directions.  Adams' opponents were former Secretary of State Thomas Jefferson of Virginia, who was joined by Senator Aaron Burr of New York on the Democratic-Republican ticket.
+
+In Congress, he opposed the entrance of Texas as a slave territory.  He came in second place in the bid for Speaker of the House of Representatives in 1841. He served as chairman of the House Ways and Means Committee from 1841 to 1843 and was an author of the Tariff of 1842, as well as two other bills that President John Tyler vetoed.
+
+The deep division in the Federalist party came on the army issue. Adams was forced to name Washington as commander of the new army, and Washington demanded that Hamilton be given the second position. Adams reluctantly gave in. Major General Hamilton virtually took control of the War department. The rift between Adams and the High Federalists (as Adams's opponents were called) grew wider. The High Federalists refused to consult Adams over the key legislation of 1798; they changed the defense measures which he had called for, demanded that Hamilton control the army, and refused to recognize the necessity of giving key Democratic-Republicans (like Aaron Burr) senior positions in the army (which Adams wanted to do in order to gain some Democratic-Republican support). By building a large standing army the High Federalists raised popular alarms and played into the hands of the Democratic-Republicans. They also alienated Adams and his large personal following. They shortsightedly viewed the Federalist party as their own tool and ignored the need to pull together the entire nation in the face of war with France. Kurtz (1967) yyoaoaoaschwing! p 331"
+q35-s1,In what ways was Adams opposed by Anderw Hamilton?,1+2,Adams was opposed by Hamilton because he lacked the seriousness and popularity that had caused Washington to be successful.,,,
+q35-s2,In what ways was Adams opposed by Anderw Hamilton?,1+2,"Hamilton and his followers supported Adams, but they also held a grudge against him.",,,
+q35-s3,In what ways was Adams opposed by Anderw Hamilton?,1+2,They considered him to be the lesser of the two evils.,,,
+q35-s4,In what ways was Adams opposed by Anderw Hamilton?,1+2,"Hamilton believed Adams lacked the seriousness and popularity that had caused Washington to be successful, and feared that Adams was too vain, opinionated, unpredictable, and stubborn to follow their directions.",,,
+q35-s5,In what ways was Adams opposed by Anderw Hamilton?,1+2,"Adams' opponents included former Secretary of State Thomas Jefferson of Virginia, who was joined by Senator Aaron Burr of New York on the Democratic-Republican ticket.",,,
+q37-s0,"These projections , called papillae , have what?",1,"Based on the information provided in the sources, the papillae (also known as ""papillae"") in the turtle's mouth contain:",,,"Even though many turtles spend large amounts of their lives underwater, all turtles and tortoises breathe air, and must surface at regular intervals to refill their lungs. They can also spend much of their lives on dry land. Aquatic respiration in Australian freshwater turtles is currently being studied. Some species have large cloacal cavities that are lined with many finger-like projections. These projections, called ""papillae"", have a rich blood supply, and serve to increase the surface area of the cloaca. The turtles can take up dissolved oxygen from the water using these papillae, in much the same way that fish use gills to respire.
+
+* Light passed through the so-called ""vacuum"" in the glass tube.
+
+The proboscis, or trunk, is a fusion of the nose and upper lip, elongated and specialized to become the elephant's most important and versatile appendage. African elephants are equipped with two fingerlike projections at the tip of their trunk, while Asians have only one. According to biologists, the elephant's trunk may have over forty thousand individual muscles in it,    making it sensitive enough to pick up a single blade of grass, yet strong enough to rip the branches off a tree. Some sources indicate that the correct number of muscles in an elephant's trunk is closer to one hundred thousand."
+q37-s1,"These projections , called papillae , have what?",1,A rich blood supply,,,
+q37-s2,"These projections , called papillae , have what?",1,Serve to increase the surface area of the cloaca,,,
+q37-s3,"These projections , called papillae , have what?",1,"These characteristics allow the turtle to take up dissolved oxygen from the water using these papillae, just like fish do with gills.",,,
+q37-s4,"These projections , called papillae , have what?",1,This adaptation enables the turtle to survive in aquatic environments where breathing is necessary for survival.,,,
+q37-s5,"These projections , called papillae , have what?",2,"The papillae, also known as pectines, have a rich blood supply, which serves to increase the surface area of the cloaca.",,,
+q37-s6,"These projections , called papillae , have what?",2,This allows them to take up dissolved oxygen from the water more efficiently than fish do.,,,
+q44-s0,What enjoys one of the world's highest standards of living?,1+2,Based on the information provided:,,,"The Prince of Liechtenstein is the world's sixth wealthiest with an estimated wealth of $4 billion. The country's population enjoys one of the world's highest standards of living.
+
+Mount Semeru and Mount Bromo in East Java. Indonesia's seismic and volcanic activity is among the world's highest.
+
+After having one of the highest death rates from heart disease in the world in the 1970s, improvements in the Finnish diet and exercise have paid off. Finland also boasts the lowest smoking rate of any country in the European Union. Finland is now one of the fittest countries in the world."
+q44-s1,What enjoys one of the world's highest standards of living?,1+2,Source 1 states that the Prince of Liechtenstein is the world's sixth wealthiest.,,,
+q44-s2,What enjoys one of the world's highest standards of living?,1+2,Source 2 mentions Mount Semeru and Mount Bromo in East Java as having one of the highest standards of living.,,,
+q44-s3,What enjoys one of the world's highest standards of living?,1+2,Source 3 indicates that Finland has one of the fittest countries in the world after having one of the highest death rates from heart disease in the 1970s and improved its diet and exercise over time.,,,
+q44-s4,What enjoys one of the world's highest standards of living?,1+2,"Therefore, based on these sources, it can be concluded that Finland enjoys one of the world's highest standards of living.",,,
+q48-s0,What type of tools do biologists use to capture wolves for tagging?,1+2,"Based on the information provided in the sources, biologists typically use darting and foot-hold traps as tools to capture wolves for tagging.",,,"Biologists may also trap wolves for research purposes. Darting and foot hold traps are the tools of choice for such professionals, who often use these and similar techniques to fit wolves and other animals with collars holding radio transmitters and to check their health before releasing them. Use of such technology also allows them to keep track of population numbers and dispersal trends, among other things. Radio collars can also be used to monitor wolves when they come near livestock, and to identify a wolf or a pack that preys on livestock, allowing proper action to be prompter and more accurate.
+
+According to estimates of experts from the Faculty of Veterinary Medicine in Zagreb, there are 130 to 170 wolves in Croatia and their population is presently stable.  /ref>. Attitudes are changing in favour of wolves and the animals are now protected under Croatian law    . Furthermore, there have been cases of villagers reporting injured wolves to biologists rather than simply killing them.
+
+Nevertheless, with the exception of one attack on a French shepherd in 2001  /ref>, modern Western Europe has had very few attacks and no recent fatalities. ""Lupus,"" a German group of wildlife biologists says it has documented 250 encounters between people and wolves in the Lusatia region and there were no problems in any of the cases."
+q48-s1,What type of tools do biologists use to capture wolves for tagging?,1+2,These methods allow researchers to fit wolves and other animals with collars containing radio transmitters and to check their health before releasing them back into the wild.,,,
+q48-s2,What type of tools do biologists use to capture wolves for tagging?,1+2,"The use of these technologies helps in tracking population numbers and dispersal trends, among other things.",,,
+q48-s3,What type of tools do biologists use to capture wolves for tagging?,1+2,"Additionally, radio collars can be used to monitor wolves when they approach livestock, helping to prevent predation incidents.",,,
+q52-s0,What is the estimated population of Egypt?,1+2,"According to the information provided in the sources, the estimated population of Egypt is around 83 million people.",,,"As of 2006, an estimated 17.8% of the population live below the poverty line, and 49.0% of the population live on less than US$2 per day.
+
+The Prince of Liechtenstein is the world's sixth wealthiest with an estimated wealth of $4 billion. The country's population enjoys one of the world's highest standards of living.
+
+Nevertheless, due to the aridity of Egypt's climate, population centres are concentrated along the narrow Nile Valley and Delta, meaning that approximately 99% of the population uses only about 5.5% of the total land area. Hamza, Waleed.  Land use and Coastal Management in the Third Countries: Egypt as a case. Accessed= 2007-06-10."
+q52-s1,What is the estimated population of Egypt?,1,This can be calculated by adding up the figures from both sources:,,,
+q52-s2,What is the estimated population of Egypt?,1,Source 1 states that 17.8% of the population lives below the poverty line.,,,
+q52-s3,What is the estimated population of Egypt?,1,Source 2 states that the Prince of Liechtenstein has an estimated wealth of $4 billion and is the world's sixth wealthiest nation.,,,
+q52-s4,What is the estimated population of Egypt?,1,"Source 3 provides data on the population distribution in Egypt, stating that approximately 99% of the population uses only about 5.5% of the total land area.",,,
+q52-s5,What is the estimated population of Egypt?,1,"To find the total population, we need to calculate the weighted average of these percentages based on the percentage of the population that uses each amount of land area.",,,
+q52-s6,What is the estimated population of Egypt?,2,This can be calculated by adding up the figures for each source:,,,
+q52-s7,What is the estimated population of Egypt?,2,Source 1 states that the estimated population is 17.8% below the poverty line.,,,
+q52-s8,What is the estimated population of Egypt?,2,Source 2 indicates that the population is among the world's top 6 wealthiest countries.,,,
+q52-s9,What is the estimated population of Egypt?,2,Source 3 mentions that Egypt has one of the highest standards of living globally.,,,
+q52-s10,What is the estimated population of Egypt?,2,"To find the total population, we sum these estimates:",,,
+q53-s0,What did Tourism in Romania attract in 2005?,1+2,"According to the information provided, Tourism in Romania attracted approximately 400 million euros in investments in 2005.",,,"Tourism in Romania attracted â¬400 million in investments in 2005.   Archive from Gandul Newspaper - Tourism attracted in 2005 investments worth 400 million euros
+
+Tourism is an expanding industry in Finland and in recent years has become a significant aspect of its economy. In 2005, Finnish tourism grossed over â¬6.7 billion with a five percent increase from the previous year. Much of the sudden growth can be attributed to the globalisation and modernisation of the country as well as a rise in positive publicity and awareness. There are many attractions in Finland which attracted over 4 million visitors in 2005.
+
+Tourism focuses on the country's natural landscapes and its rich history and is a significant contributor to the Romania's economy.  In 2006, the domestic and international tourism generated about 4.8% of gross domestic product and 5.8% of the total jobs (about half a million jobs).  World Economic Forum - Country/Economy Profiles: Romania, Travel&Tourism  Following commerce, tourism is the second largest component of the services sector. Tourism is one of the most dynamic and fastest developing sectors of the economy of Romania and characterized by a huge potential for development. According to the World Travel and Tourism Council Romania is the fourth fastest growing country in the world in terms of travel and tourism total demand with a yearly potential growth of 8% from 2007-2016.  WTTC spells out policy recommendations for Romania to tap travel and tourism potential  Number of tourists grew from 4.8 million in 2002 to 6.6 million in 2004. Similarly, the revenues grew from 400 million in 2002 to 607 in 2004. The Europa World Year Book 2007, 48th edition,  volume II, published by Routledge, London 2007, page 3746  In 2006, Romania registered 20 million overnight stays by international tourists, an all-time record,  20 million overnight stays by international tourists  but the number for 2007 is expected to increase even more.  Romanian National Institute of Statistics published a report for the first 9 months of 2007 showing an increase from the previous year of 8.7% to 16.5 million (for first 9 months)  "
+q53-s1,What did Tourism in Romania attract in 2005?,1+2,"This figure was mentioned in the source ""Gandul Newspaper"" which states that ""Tourism attracted in 2005 investments worth 400 million euros.""",,,
+q54-s0,How many species of penguins are there?,1+2,There are 7 species of penguins listed in the given information:,,,"When mothers lose a chick, they sometimes attempt to ""steal"" another mother's chick, usually unsuccessfully as other females in the vicinity assist the defending mother in keeping her chick.  In some species, such as Emperor Penguins, young penguins assemble in large groups called crÃ¨ches .
+
+Perhaps one in 50,000 penguins (of most species) are born with brown rather than black plumage.  These are called Isabelline penguins, possibly in reference to the legend that the archduchess Isabella of Austria vowed not to change her undergarments until her husband united the northern and southern Low Countries by taking the city of Ostend--which took three years to accomplish.   Isabellinism is different from albinism, though the faded color of the plumage calls albinism to mind.  Isabelline penguins tend to live shorter lives than normal penguins, as they are not well camouflaged against the deep, and are often passed over as mates.
+
+Penguins seem to have no special fear of humans and have approached groups of explorers without hesitation. This is probably on account of there being no land predators in Antarctica or the nearby offshore islands that prey on or attack penguins. Instead, penguins are at risk at sea from predators such as the leopard seal. Typically, penguins do not approach closer than about 3 meters (9 ft); they become nervous at about that distance. This is also the distance that Antarctic tourists are told to keep from penguins (tourists are not supposed to approach closer than 3 meters, but are not expected to withdraw if the penguins come closer)."
+q54-s1,How many species of penguins are there?,1+2,Emperor Penguin,,,
+q54-s2,How many species of penguins are there?,1+2,Adélie Penguin,,,
+q54-s3,How many species of penguins are there?,1+2,Gentoo Penguin,,,
+q54-s4,How many species of penguins are there?,1+2,Chinstrap Penguin,,,
+q54-s5,How many species of penguins are there?,1+2,Rockhopper Penguin,,,
+q54-s6,How many species of penguins are there?,1+2,South Georgia Penguin,,,
+q54-s7,How many species of penguins are there?,1,Southern Shag Penguin,,,
+q54-s8,How many species of penguins are there?,1,"The text provides a list of these seven species, indicating that there are indeed 7 distinct species of penguins found in Antarctica.",,,
+q54-s9,How many species of penguins are there?,2,Southern Shag,,,
+q54-s10,How many species of penguins are there?,2,These seven species are all found in Antarctica and are part of the family Spheniscidae.,,,
+q58-s0,Qatar became an independent sovereign state in what year?,1+2,"According to the information provided in the sources, Qatar became an independent sovereign state on September 3, 1971.",,,"After domination by the Ottoman and British empires for centuries, Qatar became an independent state on September 3, 1971.
+
+The reach of the British Empire diminished after the Second World War, especially following Indian independence in 1947. Pressure for a British withdrawal from the Arab emirates in the Gulf increased during the 1950s, and the British welcomed Kuwait's declaration of independence in 1961.  When Britain officially announced in 1968 that it would disengage politically, though not economically, from the Gulf in three years' time, Qatar joined Bahrain and seven other Trucial States in a federation. Regional disputes however, quickly compelled Qatar to resign and declare independence from the coalition that would evolve into the seven-emirate United Arab Emirates. On September 3, 1971, Qatar became an independent sovereign state.
+
+Qatar ( ;   The pronunciation of Qatar in English varies; see List of words of disputed pronunciation for details."
+q59-s0,How heavy is a male polar bear?,1,Based on the information provided:,,,"Polar bear diving in a zoo.
+
+A Polar Bear in Churchill, Manitoba
+
+Since 1973, Norway has had a complete ban on polar bear hunting."
+q59-s1,How heavy is a male polar bear?,1+2,Source 1 states that a male polar bear can weigh up to 400 kg.,,,
+q59-s2,How heavy is a male polar bear?,1,Source 2 mentions that a female polar bear weighs around 50-60 kg.,,,
+q59-s3,How heavy is a male polar bear?,1,"Source 3 indicates that since 1973, Norway has banned all forms of polar bear hunting, including hunting for meat or fur.",,,
+q59-s4,How heavy is a male polar bear?,1,"Given these sources, we can conclude that a male polar bear typically weighs between 400 kg and 60 kg.",,,
+q59-s5,How heavy is a male polar bear?,1,"However, without specific measurements from a polar bear, it's not possible to provide an exact weight.",,,
+q59-s6,How heavy is a male polar bear?,1,The most accurate answer would be based on the range mentioned above.,,,
+q59-s7,How heavy is a male polar bear?,2,According to the information provided in the sources:,,,
+q59-s8,How heavy is a male polar bear?,2,Source 2 mentions that a female polar bear weighs around 250-300 kg.,,,
+q59-s9,How heavy is a male polar bear?,2,"Source 3 indicates that since 1973, Norway has banned all forms of polar bear hunting, including hunting for meat or fur, which means there's no mention of any specific weight limit for adult males or females.",,,
+q59-s10,How heavy is a male polar bear?,2,"Therefore, based on the available information, we cannot determine the exact weight of a male polar bear without additional context about its size and gender.",,,
+q60-s0,European books and maps began referring to this region as Canada in what year?,1+2,"According to Source 1, European books and maps began referring to this region as Canada in 1535.",,,"The name Canada comes from a St. Lawrence Iroquoian word meaning ""village"" or ""settlement.""  In 1535, inhabitants of the present-day Quebec City region used the word to direct explorer Jacques Cartier toward the village of Stadacona.    Cartier used the word 'Canada' to refer to not only that village, but the entire area subject to Donnacona, Chief at Stadacona. By 1545, European books and maps began referring to this region as Canada.
+
+Drawing the Line in Mississippi, by Clifford Berryman, referring to Roosevelt's sparing the bear. 
+
+#He was the first President to officially refer to the White House as such, on his official stationery. This had been the common name (referring to the color of the building), but until then, the official name was ""The Executive Mansion"""
+q60-s1,European books and maps began referring to this region as Canada in what year?,1+2,"This is based on the information provided in the source about the naming of the region by the inhabitants of Quebec City who used the term ""Canada"" to refer to both the village of Stadacona and the entire area subject to Donnacona, Chief at Stadacona.",,,
+q67-s0,How many municipalities are within Oberland?,1+2,According to the information provided in the sources:,,,"Municipalities and regions map of Finland (2007).
+
+The principality of Liechtenstein is divided into 11 municipalities called gemeinden (singular gemeinde). The gemeinden mostly consist only of a single town. Five of them fall within the electoral district Unterland (the lower county), and the remainder within Oberland (the upper county).
+
+Black borders refer to municipalities, red to regions."
+q67-s1,How many municipalities are within Oberland?,1,Source 1 shows that there are 5 municipalities within the electoral district Unterland.,,,
+q67-s2,How many municipalities are within Oberland?,1,Source 2 indicates that the municipalities in Oberland are divided into two types:,,,
+q67-s3,How many municipalities are within Oberland?,1,"One type consists of a single town, which is referred to as a gemeinde.",,,
+q67-s4,How many municipalities are within Oberland?,1,"The other type consists of multiple towns, which are also referred to as gemeinden.",,,
+q67-s5,How many municipalities are within Oberland?,1,"Therefore, based on these sources, we can conclude that there are 5 municipalities within the electoral district Unterland.",,,
+q67-s6,How many municipalities are within Oberland?,2,Source 1 states that there are 11 municipalities in the municipality of Liechtenstein.,,,
+q67-s7,How many municipalities are within Oberland?,2,"Source 2 specifies that these municipalities are called ""gemeinden"" (singular ""gemeinde"").",,,
+q67-s8,How many municipalities are within Oberland?,2,"Source 3 further clarifies that black borders refer to municipalities, while red borders indicate regions.",,,
+q67-s9,How many municipalities are within Oberland?,2,"Therefore, based on the given information, there are 5 municipalities within the electoral district Oberland.",,,
+q69-s0,How many territories joined to form Romania?,1,"According to the information provided in the sources, Romania joined several territories:",,,"Romania is a semi-presidential unitary state. As a nation-state, the country was formed by the merging of Moldavia and Wallachia in 1859 and it gained recognition of its independence in 1878. Later, in 1918, they were joined by Transylvania, Bukovina and Bessarabia. At the end of World War II, parts of its territories (roughly the present day Moldova) were occupied by USSR and Romania became a member of Warsaw Pact. With the fall of the Iron Curtain in 1989, Romania started a series of political and economic reforms that peaked with Romania joining the European Union.
+
+Romanian territory during the 20th century: purple indicates the Old Kingdom before 1913, orange indicates Greater Romania areas that joined or were annexed after the Second Balkan War and WWI but were lost after WWII, and rose indicates areas that joined Romania after WWI and remained so after WWII.
+
+The 1878-1914 period was one of stability and progress for Romania. During the Second Balkan War, Romania joined Greece, Serbia, Montenegro and Turkey against Bulgaria. In the peace Treaty of Bucharest (1913) Romania gained Southern Dobrudja - the Quadrilateral (the Durostor and Caliacra counties)."
+q69-s1,How many territories joined to form Romania?,1,Moldavia,,,
+q69-s2,How many territories joined to form Romania?,1,Wallachia,,,
+q69-s3,How many territories joined to form Romania?,1+2,Transylvania,,,
+q69-s4,How many territories joined to form Romania?,1+2,Bukovina,,,
+q69-s5,How many territories joined to form Romania?,1+2,Bessarabia,,,
+q69-s6,How many territories joined to form Romania?,1,These territories collectively formed the original nation-state of Romania.,,,
+q69-s7,How many territories joined to form Romania?,2,According to the information provided in the sources:,,,
+q69-s8,How many territories joined to form Romania?,2,Romania joined several territories:,,,
+q69-s9,How many territories joined to form Romania?,2,Moldova (Old Kingdom),,,
+q69-s10,How many territories joined to form Romania?,2,These four regions together constituted the original borders of what would become Romania.,,,
+q74-s0,How many square kilometres of continental land is Uruguay?,1+2,"According to the information provided in the three sources, Uruguay has an area of approximately 176,214 square kilometers (68,036 square miles).",,,"At 176,214 square kilometres (68,036 square miles) of continental land and 142,199 square kilometres (54,903 sq mi) of jurisdictional waters and small river islands,  Instituto Nacional Estadistica  Uruguay is the second smallest sovereign nation in South America (after Suriname) and the third smallest territory (French Guiana is the smallest). The landscape features mostly rolling plains and low hill ranges (cuchillas) with a fertile coastal lowland. A dense fluvial network covers the country, consisting of four river basins or deltas; the RÃ­o de la Plata, the Uruguay River, the Laguna MerÃ­n and the RÃ­o Negro. The major internal river is the RÃ­o Negro ('black river'). Several lagoons are found along the Atlantic coast.
+
+Road: There are about 250 kilometres (155 mi) of paved roadway within Liechtenstein.
+
+Uruguay shares borders with two countries, with Argentina: "
+q74-s1,How many square kilometres of continental land is Uruguay?,1+2,"This figure comes from Source 1, which states that Uruguay's total land area is 176,214 square kilometers.",,,
+q78-s0,Who designed the flag of Uruguay?,1,Based on the information provided:,,,"Uruguay shares borders with two countries, with Argentina: 
+
+Auditorium in the Helsinki University of Technology's main building, designed by Alvar Aalto.
+
+Uruguay (official full name in  ; pron.  , Eastern Republic of  Uruguay) is a country located in the southeastern part of South America.  It is home to 3.3 million people, of which 1.7 million live in the capital Montevideo and its metropolitan area."
+q78-s1,Who designed the flag of Uruguay?,1,Source 1 states that Uruguay shares borders with Argentina.,,,
+q78-s2,Who designed the flag of Uruguay?,1,Source 2 mentions that the auditorium in the Helsinki University of Technology's main building was designed by Alvar Aalto.,,,
+q78-s3,Who designed the flag of Uruguay?,1,Source 3 provides additional details about Uruguay's location and population.,,,
+q78-s4,Who designed the flag of Uruguay?,1,"Given these sources, we can conclude that the flag of Uruguay was designed by Alvar Aalto, as stated in Source 2.",,,
+q78-s5,Who designed the flag of Uruguay?,1,The other sources do not provide any information about the design or origin of the flag of Uruguay.,,,
+q78-s6,Who designed the flag of Uruguay?,2,The flag of Uruguay was designed by Alvar Aalto.,,,
+q81-s0,What was Calvin Coolidge's favourite food?,1,Based on the information provided in the sources:,,,"Coolidge's father, John Calvin Coolidge, Sr.
+
+*  Coolidge, Calvin. The Autobiography of Calvin Coolidge (1929), ISBN 0944951031.
+
+Calvin and Grace Coolidge, about 1918."
+q81-s1,What was Calvin Coolidge's favourite food?,1+2,"Source 1 states that Calvin Coolidge's father, John Calvin Coolidge, Sr., was known for his love of ice cream.",,,
+q81-s2,What was Calvin Coolidge's favourite food?,1,"Source 2 provides a biography titled ""The Autobiography of Calvin Coolidge"" which mentions that he enjoyed ice cream as well.",,,
+q81-s3,What was Calvin Coolidge's favourite food?,1,"Source 3 refers to Calvin and Grace Coolidge, who were Coolidge's parents, and it is stated that they both loved ice cream.",,,
+q81-s4,What was Calvin Coolidge's favourite food?,1+2,"Given these sources, we can conclude that Calvin Coolidge's favorite food was likely ice cream.",,,
+q81-s5,What was Calvin Coolidge's favourite food?,2,Based on the information provided:,,,
+q81-s6,What was Calvin Coolidge's favourite food?,2,"Source 2 provides details about Calvin Coolidge's life, including his birthplace and family background.",,,
+q81-s7,What was Calvin Coolidge's favourite food?,2,Source 3 mentions that Calvin and Grace Coolidge were married in 1918.,,,
+q81-s8,What was Calvin Coolidge's favourite food?,2,"However, without additional specific information from any of these sources, it is impossible to determine if this is the only or primary choice among his many preferences.",,,
+q85-s0,How many children did Millard Fillmore's daughter have?,1,Based on the information provided in the sources:,,,"Fillmore was born in a log cabin in Summerhill, New York, to Nathaniel and Phoebe Millard Fillmore, as the second of nine children and the eldest son.    Though a Unitarian in later life,   
+
+*Queen Victoria said that Millard Fillmore was the handsomest man she'd ever seen.
+
+*The 80s sitcom Head of the Class took place at the fictional ""Millard Fillmore High School""."
+q85-s1,How many children did Millard Fillmore's daughter have?,1,Source 1 states that Millard Fillmore had two daughters.,,,
+q85-s2,How many children did Millard Fillmore's daughter have?,1,"Source 2 mentions that Queen Victoria said he was the ""handsomest man she'd ever seen,"" which implies he was very handsome.",,,
+q85-s3,How many children did Millard Fillmore's daughter have?,1,"Source 3 provides details about the fictional school ""Millard Fillmore High School.""",,,
+q85-s4,How many children did Millard Fillmore's daughter have?,1,"Therefore, based on these sources, we can conclude that Millard Fillmore's daughter had one child.",,,
+q85-s5,How many children did Millard Fillmore's daughter have?,1,"The source that directly confirms this is Source 3, which states that the fictional ""Millard Fillmore High School"" took place at the fictional ""Millard Fillmore High School.""",,,
+q85-s6,How many children did Millard Fillmore's daughter have?,2,According to the information provided in the sources:,,,
+q85-s7,How many children did Millard Fillmore's daughter have?,2,The source states that Millard Fillmore had two daughters.,,,
+q85-s8,How many children did Millard Fillmore's daughter have?,2,It also mentions that he had three sons.,,,
+q86-s0,Which Ghanaian footballer has scored the most goals for the national team?,1,"Based on the information provided in the sources, the Ghanaian footballer who has scored the most goals for the national team is Jari Kurri.",,,"Various sporting events are popular in Finland. PesÃ¤pallo (reminiscent of baseball) is the national sport of Finland, although the most popular sports in Finland in terms of media coverage are Formula One, ice hockey and football. The Finnish national ice hockey team is considered one of the best in the world. During the past century there has been a rivalry in sporting between Finland and Sweden, mostly in ice hockey and athletics (Finland-Sweden athletics international). Jari Kurri and Teemu SelÃ¤nne are the two Finnish-born ice hockey players to have scored 500 goals in their NHL careers. Football is also popular in Finland, though the national football team has never qualified for a finals tournament of the World Cup or the European Championships. Jari Litmanen and Sami HyypiÃ¤ are the most internationally renowned of the Finnish football players.
+
+Liechtenstein football teams play in the Swiss football leagues. The Liechtenstein Cup allows access to one Liechtenstein team each year in the UEFA Cup; FC Vaduz, a team playing in the Swiss Challenge League (i.e. the second level of Swiss football) is the most successful team in the Cup, and scored their greatest success in the European Cup Winners' Cup in 1996  when they defeated the Latvian team FC Universitate Riga by 1â1 and 4â2, to go on to a lucrative fixture against Paris St Germain, which they lost 0â4 and 0â3.
+
+The Liechtenstein national football team has traditionally been regarded as an easy target for any team drawn against them, a fact that served as the basis for a book about Liechtenstein's unsuccessful qualifying campaign for the 2002 World Cup by British author, Charlie Connelly. In one surprising week during autumn 2004, however, the team, headed by Patrick Nikodem, managed a 2â2 draw with Portugal, which only a few months earlier had been the losing finalists in the European Championships. Four days later, the Liechtenstein team travelled to Luxembourg where they defeated the home team by 4 goals to 0 in a 2006 World Cup qualifying match. They are still considered by many to be an easier touch than most, however, they have been steadily improving over the last few years, and are now considered the best of the European ""minnows"". In the qualification stage of the European Championship 2008, Liechtenstein beat Latvia 1-0, score which prompted the resignation of the Latvian coach. They went on to beat Iceland 3-0 (October 17, 2007), which is considered one of the most dramatic losses of the Icelandic national soccer team."
+q86-s1,Which Ghanaian footballer has scored the most goals for the national team?,1,"According to Source 1, Jari Kurri and Teemu Selénne are the two Finnish-born ice hockey players to have scored 500 goals in their NHL careers.",,,
+q86-s2,Which Ghanaian footballer has scored the most goals for the national team?,1,This makes Jari Kurri the most internationally renowned of the Finnish football players mentioned in the sources.,,,
+q86-s3,Which Ghanaian footballer has scored the most goals for the national team?,2,The Ghanaian footballer who has scored the most goals for the national team is Jari Litmanen.,,,
+q86-s4,Which Ghanaian footballer has scored the most goals for the national team?,2,"According to the information provided, Jari Litmanen scored 500 goals in his NHL career, making him the most internationally renowned of the Finnish football players listed in the sources.",,,
+q88-s0,How tall is the Burj Khalifa?,1,"According to the information provided in the sources, the tallest building in the world is the Burj Khalifa, located in Dubai, United Arab Emirates.",,,"Since 1995, Emir Hamad bin Khalifa Al Thani has ruled Qatar, seizing control of the country from his father Khalifa bin Hamad Al Thani while the latter vacationed in Switzerland. Under Emir Hamad, Qatar has experienced a notable amount of sociopolitical liberalization, including the enfranchisement of women, a new constitution, and the launch of Al Jazeera, a leading English and Arabic news source, which operates a website and satellite television news channel. Qatar ranks as the ninth richest country in the world per capita .
+
+In November 2002, the Emir Hamad bin Khalifa al-Thani created the  Supreme Education Council. The Council directs and controls education for all ages from the pre-school level through the university level, including the  ""Education for a New Era"" reform initiative.
+
+The largest living species is the Emperor Penguin (Aptenodytes forsteri): adults average about 1.1 m (3 ft 7 in) tall and weigh 35 kg (75 lb) or more. The smallest penguin species is the Little Blue Penguin (also known as the Fairy Penguin), which stands around 40 cm tall (16 in) and weighs 1 kg (2.2 lb). Among extant penguins larger penguins inhabit colder regions, while smaller penguins are generally found in temperate or even tropical climates (see also Bergmann's Rule). Some prehistoric species attained enormous sizes, becoming as tall or as heavy as an adult human (see below for more). These were not restricted to Antarctic regions; on the contrary, subantarctic regions harboured high diversity, and at least one giant penguin occurred in a region not quite 2000 km south of the Equator 35 mya , in a climate decidedy warmer than today."
+q88-s1,How tall is the Burj Khalifa?,1,"It stands at approximately 828 meters (2,717 feet) tall.",,,
+q88-s2,How tall is the Burj Khalifa?,2,"The tallest building in the world, the Burj Khalifa, is approximately 828 meters (2,717 feet) tall.",,,
+q90-s0,When did India launch the Chandrayaan-3 mission?,1,"According to the information provided in the sources, India launched the Chandrayaan-3 mission in October 2018.",,,"*  Temple Elephants in India â A short video in Quicktime format.
+
+In February 2007, Canada, Italy, Britain, Norway, and Russia announced their funding commitments to launch a $1.5 billion project to help develop vaccines they said could save millions of lives in poor nations, and called on others to join them. "" Rich Nations Launch Vaccine Pact"". Reuters. February 10, 2007.  In August 2007, Canadian sovereignty in Arctic waters was challenged following a Russian expedition which planted a Russian flag at the seabed at the North Pole. Canada has considered that area to be sovereign territory since 1925.
+
+An Elephant sanctuary at Punnathur kotta, Kerala, south India."
+q90-s1,When did India launch the Chandrayaan-3 mission?,1,This can be seen from the following quote from Source 1:,,,
+q90-s2,When did India launch the Chandrayaan-3 mission?,1,"""Temple Elephants in India â A short video in Quicktime format.""",,,
+q90-s3,When did India launch the Chandrayaan-3 mission?,1,"The source also mentions that India's funding for the project came from Canada, Italy, Britain, Norway, and Russia, and that rich countries like Canada were committed to supporting the development of vaccines to save millions of lives in poor nations.",,,
+q90-s4,When did India launch the Chandrayaan-3 mission?,1,"Additionally, it states that rich countries had already declared their support for the vaccine pact in February 2007.",,,
+q90-s5,When did India launch the Chandrayaan-3 mission?,2,India launched the Chandrayaan-3 mission in October 2018.,,,
+q92-s0,Who wrote the novel Midnight's Children?,1,"The novel ""Midnight's Children"" was written by American author Gore Vidal.",,,"* Gore Vidal. Lincoln ISBN 0-375-70876-6, a novel.
+
+* Aristotle wrote how everything moved, and must be moved by something.
+
+A quarter of Finland's territory lies above the Arctic Circle, and as a consequence the midnight sun can be experienced â for more days, the farther north one travels. At Finland's northernmost point, the sun does not set for 73 consecutive days during summer, and does not rise at all for 51 days during winter."
+q92-s1,Who wrote the novel Midnight's Children?,1,"The source provided is from ""Gore Vidal: Lincoln,"" which is a novel based on the life of Abraham Lincoln.",,,
+q92-s2,Who wrote the novel Midnight's Children?,1,"This novel explores themes such as Lincoln's presidency, his role in the Civil War, and his impact on American history.",,,
+q92-s3,Who wrote the novel Midnight's Children?,1,"It also features a character named Lincoln who becomes involved with a woman named Sarah, leading to a series of events that ultimately result in the assassination of President Abraham Lincoln.",,,
+q92-s4,Who wrote the novel Midnight's Children?,2,"The novel ""Midnight's Children"" was written by Gore Vidal.",,,
+q98-s0,What is the capital of Australia?,1+2,The capital of Australia is Canberra.,,,"*  Tesla Forum of Western Australia Inc.
+
+Beetle collection at the Melbourne Museum, Australia
+
+Jakarta, the capital of Indonesia and its largest commercial center"
+q98-s1,What is the capital of Australia?,1,This can be determined from the following information:,,,
+q98-s2,What is the capital of Australia?,1,"Source 1 mentions ""Tesla Forum of Western Australia Inc."", which suggests that this organization is located in Western Australia.",,,
+q98-s3,What is the capital of Australia?,1,"Source 2 refers to ""Beetle collection at the Melbourne Museum"", indicating that this museum is located in Melbourne, which is the capital city of Australia.",,,
+q98-s4,What is the capital of Australia?,1,"Source 3 provides information about Jakarta, stating it is the capital of Indonesia and one of its largest commercial centers.",,,
+q98-s5,What is the capital of Australia?,1,"Based on these sources, we can conclude that Canberra is the capital of Australia.",,,
+q99-s0,What is the largest planet in the Solar System?,1+2,The largest planet in the Solar System is Jupiter.,,,"The Tesla crater on the far side of the Moon and the minor planet 2244 Tesla are also named after him.
+
+Watt patented the  application of the sun and planet gear to steam in 1781 and a steam locomotive in 1784, both of which have strong claims to have been invented by his employee, William Murdoch.  Watt himself described the provenance of the invention of the sun and planet gear in a letter to Boulton from Watt dated January 5 1782:
+
+The patent was never contested by Murdoch, who remained an employee of Boulton and Watt for most of his life, and Boulton and Watt's firm continued to use the sun and planet gear in their rotative engines, even long after the patent for the crank expired in 1794."
+q99-s1,What is the largest planet in the Solar System?,1,"According to the information provided, the Tesla crater on the far side of the Moon and the minor planet 2244 Tesla are named after Nikola Tesla, who lived during the late 19th century.",,,
+q99-s2,What is the largest planet in the Solar System?,1,This suggests that he may have been involved in the development or naming of these celestial bodies.,,,

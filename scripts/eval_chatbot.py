@@ -3,17 +3,20 @@ with and without the verifier.
 
 Step 1 runs the questions and writes a CSV with one row per answer sentence:
     python scripts/eval_chatbot.py run --n 50 --out results/chatbot_eval.csv
-Step 2: open the CSV and fill the `label` column by hand (1 = supported by the
-sources, 0 = not). Ideally a second person labels a sample too.
-A sentence saying the sources don't contain the answer counts as supported (1).
+Step 2 writes blind label sheets into labels/ (committed: hand labels can't be regenerated):
+    python scripts/eval_chatbot.py sheets results/chatbot_eval.csv --out labels
+  labels_main.csv (every sentence, for you), labels_second.csv (35 questions for the second
+  labeller), labels_practice.csv (5 other questions to calibrate on together first), and
+  chatbot_run.csv (a copy of the run, which the labels join back to by sentence id). Sheets
+  show only question, sources and sentence: no verifier score or flag and no gold answer,
+  so the labels can't lean towards the verifier. Rules: docs/LABELLING_GUIDE.md.
 Step 3 computes the metrics:
-    python scripts/eval_chatbot.py score results/chatbot_eval.csv
+    python scripts/eval_chatbot.py score labels/chatbot_run.csv --labels labels/labels_main.csv
 Answer completeness needs no labels: it checks how much of each answerable question's gold
 answer is in the answer, before the verifier, as shown to the user, and in the unflagged
 sentences alone, so it shows what the verifier costs in useful content.
-Second labeller: copy the CSV, have them fill `label` for 30-40 questions without seeing
-yours, then report agreement:
-    python scripts/eval_chatbot.py agree results/chatbot_eval.csv results/chatbot_eval_2.csv
+Agreement between the two labellers (on the second labeller's questions):
+    python scripts/eval_chatbot.py agree labels/labels_main.csv labels/labels_second.csv
 
 The default 100 questions: 50 answerable and 25 number-heavy (short gold answer with a
 number) from mini-Wikipedia's QA set, skipping yes/no questions, vague ones (under 5 words,
@@ -23,7 +26,9 @@ import argparse
 import csv
 import random
 import re
+import shutil
 import sys
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -66,6 +71,7 @@ NO_SUBJECT = re.compile(r"\b(he|she|they|his|her|its|their|it)\b", re.I)
 ABOUT_THE_PAGE = re.compile(r"\b(page|article|passage|paragraph)\b", re.I)
 FIELDS = ["qid", "kind", "question", "gold_answer", "action", "in_baseline", "in_final",
           "flagged", "score", "sentence", "label", "verify_seconds", "sources"]
+SHEET_FIELDS = ["sid", "question", "answer", "sentence", "label", "note", "sources"]
 
 
 def pick_questions(qa, n_answerable, n_numeric, seed):
@@ -121,6 +127,79 @@ def run(n, n_numeric, out, config_path, policy, seed):
     print(f"wrote {len(rows)} sentences to {out}; now fill in the `label` column (1/0).")
 
 
+def read_run(path):
+    """Rows of a run CSV, each with a sentence id "q<qid>-s<n>" (n counts within the
+    question, in file order). Label sheets join back on it, not on the sentence text,
+    which spreadsheet apps may change (smart quotes, a leading "=" or "-")."""
+    with open(path, encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    seen = Counter()
+    for r in rows:
+        r["sid"] = f"q{r['qid']}-s{seen[r['qid']]}"
+        seen[r["qid"]] += 1
+    return rows
+
+
+def write_sheet(path, rows):
+    """One block per question; the sources only on its first row, so the sheet stays readable.
+    `answer` says which attempt a sentence comes from: 1 (first), 2 (regenerated) or 1+2."""
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, SHEET_FIELDS)
+        writer.writeheader()
+        last = None
+        for r in rows:
+            first = r["qid"] != last
+            last = r["qid"]
+            attempt = {("1", "0"): "1", ("0", "1"): "2", ("1", "1"): "1+2"}.get((r["in_baseline"], r["in_final"]), "")
+            writer.writerow({"sid": r["sid"], "question": r["question"], "answer": attempt,
+                             "sentence": r["sentence"], "label": "", "note": "",
+                             "sources": r["sources"].replace(" || ", "\n\n") if first else ""})
+
+
+def sheets(path, out, n_second, n_practice, seed):
+    """Blind label sheets (see the module docstring). The second labeller's questions are a
+    random sample stratified by kind; the practice questions are drawn from the rest."""
+    rows = read_run(path)
+    by_kind = {}
+    for r in rows:
+        by_kind.setdefault(r["kind"].split("-")[0], {}).setdefault(r["qid"], None)  # unanswerable-* together
+    qids = {k: list(v) for k, v in by_kind.items()}
+    total = sum(len(v) for v in qids.values())
+    rng = random.Random(seed)
+    second, practice = set(), set()
+    for kind, ids in sorted(qids.items()):
+        k = round(n_second * len(ids) / total)
+        second |= set(rng.sample(ids, min(k, len(ids))))
+    rest = [q for ids in qids.values() for q in ids if q not in second]
+    practice = set(rng.sample(sorted(rest), min(n_practice, len(rest))))
+
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(path, out / "chatbot_run.csv")
+    write_sheet(out / "labels_main.csv", rows)
+    write_sheet(out / "labels_second.csv", [r for r in rows if r["qid"] in second])
+    write_sheet(out / "labels_practice.csv", [r for r in rows if r["qid"] in practice])
+    count = lambda ids: sum(r["qid"] in ids for r in rows)
+    print(f"{out}/labels_main.csv: {len(rows)} sentences, {len({r['qid'] for r in rows})} questions")
+    print(f"{out}/labels_second.csv: {count(second)} sentences, {len(second)} questions")
+    print(f"{out}/labels_practice.csv: {count(practice)} sentences, {len(practice)} questions (not in the second sheet)")
+
+
+def read_labels(path):
+    """{sid: (label, sentence)} for the rows labelled 0 or 1; complains about anything else."""
+    labels, bad = {}, []
+    with open(path, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            value = r["label"].strip()
+            if value in ("0", "1"):
+                labels[r["sid"]] = (value, r["sentence"])
+            elif value:
+                bad.append(f"{r['sid']}={value!r}")
+    if bad:
+        print(f"note: {len(bad)} labels in {path} are not 0 or 1 and are skipped: {', '.join(bad[:10])}")
+    return labels
+
+
 def answer_completeness(rows):
     """Gold-answer recall per answerable question for three views of the answer: the
     chatbot alone, what the user is shown (minus removed sentences), and the unflagged
@@ -143,9 +222,16 @@ def answer_completeness(rows):
     return out
 
 
-def score(path):
-    with open(path, encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
+def score(path, labels_path=None):
+    rows = read_run(path)
+    if labels_path:
+        labels = read_labels(labels_path)
+        unknown = labels.keys() - {r["sid"] for r in rows}
+        if unknown:
+            sys.exit(f"{len(unknown)} sentence ids in {labels_path} are not in {path}, e.g. {sorted(unknown)[:3]}: "
+                     "the sheet belongs to another run")
+        for r in rows:
+            r["label"] = labels.get(r["sid"], ("", ""))[0]
     labelled = [r for r in rows if r["label"].strip() in ("0", "1")]
     if len(labelled) < len(rows):
         print(f"note: {len(rows) - len(labelled)} of {len(rows)} sentences are unlabelled and skipped")
@@ -185,27 +271,24 @@ def score(path):
 
 
 def agree(path_a, path_b):
-    """Agreement between two labellers on the sentences both labelled."""
+    """Agreement between two labellers on the sentences both labelled (by sentence id).
+    Report the kappa from these independent labels, before discussing the disagreements."""
     from sklearn.metrics import cohen_kappa_score
 
-    def labels(path):
-        with open(path, encoding="utf-8") as f:
-            return {(r["qid"], r["sentence"]): r["label"].strip() for r in csv.DictReader(f)
-                    if r["label"].strip() in ("0", "1")}
-
-    a, b = labels(path_a), labels(path_b)
+    a, b = read_labels(path_a), read_labels(path_b)
     both = sorted(a.keys() & b.keys())
     if not both:
         print("no sentence is labelled in both files")
         return
-    x, y = [a[k] for k in both], [b[k] for k in both]
+    x, y = [a[k][0] for k in both], [b[k][0] for k in both]
     same = sum(i == j for i, j in zip(x, y))
-    print(f"sentences labelled by both: {len(both)} (from {len({q for q, _ in both})} questions)")
+    print(f"sentences labelled by both: {len(both)} (from {len({k.split('-')[0] for k in both})} questions)")
     print(f"raw agreement: {100 * same / len(both):.1f}%   Cohen's kappa: {cohen_kappa_score(x, y):.3f}")
-    print("disagreements (worth discussing and fixing before scoring):")
+    print("(kappa >= 0.8 excellent, 0.6-0.8 good, < 0.4 means the rules are unclear: revise the guide)")
+    print("disagreements (discuss, then fix labels_main.csv; keep the kappa above as the reported one):")
     for k, i, j in zip(both, x, y):
         if i != j:
-            print(f"  q{k[0]}  {i} vs {j}  {k[1]}")
+            print(f"  {k:<9} {i} vs {j}  {a[k][1]}")
 
 
 def main():
@@ -218,18 +301,27 @@ def main():
     r.add_argument("--config", help="verifier config JSON (default: HHEM, threshold 0.5)")
     r.add_argument("--policy", choices=["highlight", "remove"], default="highlight")
     r.add_argument("--seed", type=int, default=0)
+    h = sub.add_parser("sheets")
+    h.add_argument("path")
+    h.add_argument("--out", default="labels")
+    h.add_argument("--n-second", type=int, default=35, help="questions for the second labeller")
+    h.add_argument("--n-practice", type=int, default=5, help="calibration questions, outside the second sheet")
+    h.add_argument("--seed", type=int, default=0)
     s = sub.add_parser("score")
-    s.add_argument("path")
+    s.add_argument("path", help="run CSV (labels/chatbot_run.csv)")
+    s.add_argument("--labels", help="filled label sheet; default: the run CSV's own label column")
     g = sub.add_parser("agree")
     g.add_argument("path_a")
     g.add_argument("path_b")
     a = p.parse_args()
     if a.cmd == "run":
         run(a.n, a.n_numeric, a.out, a.config, a.policy, a.seed)
+    elif a.cmd == "sheets":
+        sheets(a.path, a.out, a.n_second, a.n_practice, a.seed)
     elif a.cmd == "agree":
         agree(a.path_a, a.path_b)
     else:
-        score(a.path)
+        score(a.path, a.labels)
 
 
 if __name__ == "__main__":

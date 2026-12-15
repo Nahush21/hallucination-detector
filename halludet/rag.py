@@ -9,6 +9,8 @@ import time
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
+from .text import trim_unfinished
+
 DEFAULT_GENERATOR = "Qwen/Qwen2.5-0.5B-Instruct"
 FALLBACK_ACTION = {"highlight": "highlighted", "remove": "removed"}
 PROMPT = "Answer the question using the sources below.\n\n{sources}\n\nQuestion: {question}"
@@ -54,7 +56,11 @@ class Generator:
                                                  return_dict=True)
         with torch.no_grad():
             out = self.model.generate(**ids, max_new_tokens=self.max_new_tokens, do_sample=False)
-        return self.tokenizer.decode(out[0, ids["input_ids"].shape[1]:], skip_special_tokens=True).strip()
+        new = out[0, ids["input_ids"].shape[1]:]
+        text = self.tokenizer.decode(new, skip_special_tokens=True).strip()
+        if len(new) >= self.max_new_tokens:  # cut off, not finished: a half sentence is no claim
+            text = trim_unfinished(text)
+        return text
 
 
 class RAGBot:

@@ -26,6 +26,24 @@ def clean_line(line):
     return _EMPHASIS.sub("", _BULLET.sub("", _CITATION.sub("", line))).strip()
 
 
+def trim_unfinished(text):
+    """Cut text that stopped mid-sentence (a reply that hit its token limit) back to its
+    last complete sentence, dropping a dangling list marker like "1." too."""
+    lines = text.rstrip().split("\n")
+    while lines:
+        line = lines[-1]
+        spans = sentence_spans(line)
+        if not spans or not clean_line(line) or _BULLET.fullmatch(line.strip() + " "):
+            lines.pop()  # empty line or a bare "1." / "-" marker
+            continue
+        if re.search(r"[.!?:][\"')\]*]*$", spans[-1][2]):
+            break
+        lines[-1] = line[:spans[-2][1]] if len(spans) > 1 else ""  # drop the unfinished sentence
+        if not lines[-1].strip():
+            lines.pop()
+    return "\n".join(lines).rstrip()
+
+
 def split_sentences(answer):
     """Split an LLM answer into claims. Each line (e.g. a bullet) is split separately."""
     sentences = []

@@ -4,6 +4,17 @@ from typing import Protocol, Sequence
 import numpy as np
 
 
+def ensure_nltk_punkt():
+    """nltk >= 3.8.2 needs "punkt_tab" for sent_tokenize; MiniCheck's package only fetches the
+    older "punkt", so a fresh Kaggle session fails without this."""
+    import nltk
+
+    try:
+        nltk.data.find("tokenizers/punkt_tab")
+    except LookupError:
+        nltk.download("punkt_tab", quiet=True)
+
+
 class Scorer(Protocol):
     name: str
 

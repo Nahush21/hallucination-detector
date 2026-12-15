@@ -168,3 +168,120 @@ def test_error_tags_and_breakdown():
     ex = [Example("d", "It cost 5 dollars.", 0, "s"), Example("d", "It is red.", 1, "s")]
     rows = error_breakdown(ex, [0.9, 0.9], threshold=0.5)
     assert rows["number"]["missed_unsupported"] == 1.0
+
+
+def test_leakage_finds_the_same_article_in_another_format():
+    from halludet.leakage import ShingleIndex, leakage_report, normalize
+
+    article = ("Chinese parents are passionate about raising child prodigies, whether they are "
+               "10-year-old university entrants or four-year-old Michael Jackson dance-alikes. "
+               "Now a new basketball superstar is on the rise in the city of Shanghai.")
+    tokenized = article.lower().replace(",", " ,").replace(".", " .")  # AggreFact-CNN style
+    index = ShingleIndex({"rt-1": article, "rt-2": "Something else entirely about the weather in Pune today."})
+    assert index.best_match(tokenized) == ("rt-1", 1.0)
+    assert index.best_match("A completely unrelated sentence about cricket scores and monsoon rain.")[1] == 0.0
+
+    examples = [Example(tokenized, "Parents in China raise prodigies .", 1, "AggreFact-CNN"),
+                Example("Unrelated document about rivers and mountains in Nepal.", "It rains.", 0, "Wice")]
+    report = leakage_report(index, {normalize("Parents in China raise prodigies.")}, examples)
+    assert report["AggreFact-CNN"]["leaked_documents"] == 1 and report["AggreFact-CNN"]["claims_in_training"] == 1
+    assert report["Wice"]["leaked_documents"] == 0 and report["Wice"]["claims_in_training"] == 0
+
+
+def test_trim_unfinished_drops_only_the_cut_off_sentence():
+    from halludet.text import trim_unfinished
+
+    assert trim_unfinished("Based on the sources:\n\nSource 1 says X.\nThis further reinforces") == \
+        "Based on the sources:\n\nSource 1 says X."
+    assert trim_unfinished("Two wars against Finland:\n\n1.") == "Two wars against Finland:"
+    assert trim_unfinished("- **Camouflage**: blends in.\n- **Coloration**: As mentioned in Source") == \
+        "- **Camouflage**: blends in."
+    assert trim_unfinished("It rose 3.5% in 2021, e.g. on rent. Then it fell to") == "It rose 3.5% in 2021, e.g. on rent."
+    assert trim_unfinished('He said "yes."') == 'He said "yes."'
+
+
+def test_label_sheets_are_blind_and_join_back_by_sentence_id(tmp_path, capsys):
+    import csv as csvlib
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+    from eval_chatbot import FIELDS, agree, score, sheets
+
+    run_rows = []
+    for qid, kind in enumerate(["answerable"] * 6 + ["numeric"] * 3 + ["unanswerable-related"] * 3):
+        for n in range(2):
+            run_rows.append({"qid": qid, "kind": kind, "question": f"Q{qid}?", "gold_answer": "x",
+                             "action": "accepted", "in_baseline": "1", "in_final": "1", "flagged": str(n),
+                             "score": "0.9", "sentence": f"Sentence {n} of {qid}.", "label": "",
+                             "verify_seconds": "1.0", "sources": "Source A || Source B"})
+    run = tmp_path / "run.csv"
+    with open(run, "w", newline="", encoding="utf-8") as f:
+        writer = csvlib.DictWriter(f, FIELDS)
+        writer.writeheader()
+        writer.writerows(run_rows)
+    sheets(run, tmp_path / "labels", n_second=4, n_practice=2, seed=0)
+
+    def fill(name, value_for):
+        path = tmp_path / "labels" / name
+        rows = list(csvlib.DictReader(open(path, encoding="utf-8")))
+        assert not {"flagged", "score", "gold_answer", "kind"} & rows[0].keys()  # blind
+        assert rows[0]["sources"] and not rows[1]["sources"]  # sources once per question
+        for r in rows:
+            r["label"] = value_for(r["sid"])
+        with open(path, "w", newline="", encoding="utf-8") as f:
+            writer = csvlib.DictWriter(f, rows[0].keys())
+            writer.writeheader()
+            writer.writerows(rows)
+        return path
+
+    main = fill("labels_main.csv", lambda sid: "1")
+    second = fill("labels_second.csv", lambda sid: "0" if sid.endswith("s1") else "1")
+    assert 3 <= len({r["sid"].split("-")[0] for r in csvlib.DictReader(open(second))}) <= 5  # stratified sample
+    agree(main, second)
+    out = capsys.readouterr().out
+    assert "raw agreement: 50.0%" in out
+    score(tmp_path / "labels" / "chatbot_run.csv", main)
+    assert "unsupported sentences, chatbot alone:          0.0% of 24" in capsys.readouterr().out
+
+
+def test_table_and_multi_chunk_tags():
+    from halludet.errors import multi_chunk, table_derived
+
+    yelp = '{"name": "Finch & Fork", "address": "31 W Carrillo St", "city": "Santa Barbara", "stars": 4.5}'
+    assert table_derived("Finch & Fork is located at 31 W Carrillo St.", yelp)
+    assert not table_derived("The staff were friendly.", yelp)
+    infobox = "Letizia is a queen.\n|Born|| 15 September 1972 |\n|Spouse||Felipe VI|"
+    assert table_derived("Letizia was born on 15 September 1972.", infobox)
+    assert not table_derived("The bridge opened in 1932.", "The bridge opened in 1932 after years of work.")
+
+    filler = " ".join(f"word{i}" for i in range(500))
+    doc = "The bridge opened in 1932. " + filler + " Its architect was Joseph Strauss."
+    assert multi_chunk("The bridge, designed by architect Joseph Strauss, opened in 1932.", doc)
+    assert not multi_chunk("The bridge opened in 1932.", doc)  # one chunk holds it all
+    assert not multi_chunk("The bridge opened in 1932.", "The bridge opened in 1932.")  # one-chunk document
+
+
+def test_table_tag_ignores_prose_inside_json():
+    from halludet.errors import table_derived
+
+    yelp = ('{"name": "Apna Indian Kitchen", "city": "Santa Barbara", "Ambience": {"romantic": "True"}, '
+            '"review_info": [{"review_text": "Customers complained about high prices and slow service here."}]}')
+    assert table_derived("Apna Indian Kitchen is in Santa Barbara.", yelp)
+    assert table_derived("The ambience is romantic, says Apna Indian Kitchen.", yelp)
+    assert not table_derived("Customers complained about high prices and slow service.", yelp)
+    attrs = '{"OutdoorSeating": "True", "RestaurantsTakeOut": "True", "RestaurantsGoodForGroups": "True"}'
+    assert table_derived("It offers outdoor seating and is good for groups.", attrs)
+
+
+def test_reliability_curve_matches_ece_bins(tmp_path):
+    from halludet.calibration import plot_reliability, reliability_curve
+    from halludet.eval.metrics import expected_calibration_error
+
+    rng = np.random.default_rng(0)
+    probs = rng.random(5000)
+    labels = (rng.random(5000) < probs).astype(int)  # calibrated by construction
+    points = reliability_curve(labels, probs)
+    assert sum(c for _, _, c in points) == 5000 and len(points) == 10
+    assert all(abs(p - o) < 0.05 for p, o, _ in points)
+    ece = sum(c * abs(p - o) for p, o, c in points) / 5000
+    assert ece == pytest.approx(expected_calibration_error(labels, probs))
+    plot_reliability({"calibrated": (labels, probs)}, tmp_path / "r.png")
+    assert (tmp_path / "r.png").stat().st_size > 0
