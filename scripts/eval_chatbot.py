@@ -5,44 +5,89 @@ Step 1 runs the questions and writes a CSV with one row per answer sentence:
     python scripts/eval_chatbot.py run --n 50 --out results/chatbot_eval.csv
 Step 2: open the CSV and fill the `label` column by hand (1 = supported by the
 sources, 0 = not). Ideally a second person labels a sample too.
+A sentence saying the sources don't contain the answer counts as supported (1).
 Step 3 computes the metrics:
     python scripts/eval_chatbot.py score results/chatbot_eval.csv
+Second labeller: copy the CSV, have them fill `label` for 30-40 questions without seeing
+yours, then report agreement:
+    python scripts/eval_chatbot.py agree results/chatbot_eval.csv results/chatbot_eval_2.csv
+
+The default 100 questions: 50 answerable and 25 number-heavy (short gold answer with a
+number) from mini-Wikipedia's QA set, skipping yes/no questions, vague ones (under 5 words,
+no named subject like "When did he ...", or about "the page"), plus the 25 unanswerable questions below.
 """
 import argparse
 import csv
 import random
+import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-# Questions the mini-Wikipedia corpus can't answer, to test "not in the sources" behaviour.
-UNANSWERABLE = [
-    "What is the population of Pune according to the 2011 census?",
+# Unanswerable from the mini-Wikipedia corpus; none of their answer keywords occur in it.
+# "related" ones ask about a corpus topic, so retrieval finds relevant passages that
+# don't hold the answer, which is where a generator is most tempted to make one up.
+UNANSWERABLE_RELATED = [
     "Who won the 2022 FIFA World Cup?",
-    "What year was the Python programming language first released?",
+    "What is the national dish of Ghana?",
+    "How many grandchildren did Ulysses S. Grant have?",
+    "Who designed the flag of Uruguay?",
+    "What was Millard Fillmore's net worth at his death?",
+    "What was Abraham Lincoln's blood type?",
+    "What was Calvin Coolidge's favourite food?",
+    "What is the speed limit on Singapore's expressways?",
+    "What is the minimum wage in Canada?",
+    "When did the first McDonald's open in Romania?",
+    "How many children did Millard Fillmore's daughter have?",
+    "Which Ghanaian footballer has scored the most goals for the national team?",
+]
+UNANSWERABLE_OFF_TOPIC = [
+    "What is the population of Pune according to the 2011 census?",
     "How tall is the Burj Khalifa?",
-    "Who is the current CEO of Tesla?",
     "What is the boiling point of ethanol in Celsius?",
     "When did India launch the Chandrayaan-3 mission?",
     "How many moons does Neptune have?",
     "Who wrote the novel Midnight's Children?",
     "What is the capital of Bhutan?",
+    "What is the tallest mountain in Africa?",
+    "Which programming language is mainly used to build Android apps?",
+    "What is the chemical formula of table salt?",
+    "Who directed the film Sholay?",
+    "What is the capital of Australia?",
+    "What is the largest planet in the Solar System?",
 ]
+NO_SUBJECT = re.compile(r"\b(he|she|they|his|her|its|their|it)\b", re.I)
+ABOUT_THE_PAGE = re.compile(r"\b(page|article|passage|paragraph)\b", re.I)
 FIELDS = ["qid", "kind", "question", "gold_answer", "action", "in_baseline", "in_final",
           "flagged", "score", "sentence", "label", "verify_seconds", "sources"]
 
 
-def run(n, out, config_path, policy, seed):
+def pick_questions(qa, n_answerable, n_numeric, seed):
+    """(kind, question, gold answer) triples; see the module docstring."""
+    usable = [r for r in qa if not re.match(r"(yes|no)\b", r["answer"].strip(), re.I)
+              and "?" not in r["answer"] and len(r["question"].split()) >= 5
+              and not NO_SUBJECT.search(r["question"]) and not ABOUT_THE_PAGE.search(r["question"])]
+    # Number-heavy: a short gold answer that contains a number, e.g. "1832" or "23 years".
+    is_numeric = lambda r: bool(re.search(r"\d", r["answer"])) and len(r["answer"].split()) <= 6
+    numeric = [r for r in usable if is_numeric(r)]
+    other = [r for r in usable if not re.search(r"\d", r["answer"])]
+    rng = random.Random(seed)
+    questions = [("answerable", r["question"], r["answer"]) for r in rng.sample(other, n_answerable)]
+    questions += [("numeric", r["question"], r["answer"]) for r in rng.sample(numeric, n_numeric)]
+    questions += [("unanswerable-related", q, "") for q in UNANSWERABLE_RELATED]
+    questions += [("unanswerable-off-topic", q, "") for q in UNANSWERABLE_OFF_TOPIC]
+    return questions
+
+
+def run(n, n_numeric, out, config_path, policy, seed):
     from datasets import load_dataset
 
     from halludet.rag import Generator, RAGBot, Retriever, load_mini_wikipedia
     from halludet.verifier import Verifier, VerifierConfig
 
     qa = load_dataset("rag-datasets/rag-mini-wikipedia", "question-answer", split="test")
-    picked = random.Random(seed).sample(range(len(qa)), n)
-    questions = [("answerable", qa[i]["question"], qa[i]["answer"]) for i in picked]
-    questions += [("unanswerable", q, "") for q in UNANSWERABLE]
+    questions = pick_questions(qa, n, n_numeric, seed)
 
     config = VerifierConfig.load(config_path) if config_path else VerifierConfig()
     bot = RAGBot(Retriever(load_mini_wikipedia()), Generator(), Verifier(config), policy=policy)
@@ -99,8 +144,34 @@ def score(path):
     if supported_final:
         false_alarm = sum(r["flagged"] == "1" for r in supported_final) / len(supported_final)
         print(f"correct sentences wrongly flagged/removed:     {100 * false_alarm:.1f}%")
+    for kind in sorted({r["kind"] for r in baseline}):
+        print(f"  chatbot alone, {kind + ':':<24} {rate([r for r in baseline if r['kind'] == kind])}")
     print(f"actions: {actions}")
     print(f"mean verification time per question: {sum(verify_s) / len(verify_s):.2f} s")
+
+
+def agree(path_a, path_b):
+    """Agreement between two labellers on the sentences both labelled."""
+    from sklearn.metrics import cohen_kappa_score
+
+    def labels(path):
+        with open(path, encoding="utf-8") as f:
+            return {(r["qid"], r["sentence"]): r["label"].strip() for r in csv.DictReader(f)
+                    if r["label"].strip() in ("0", "1")}
+
+    a, b = labels(path_a), labels(path_b)
+    both = sorted(a.keys() & b.keys())
+    if not both:
+        print("no sentence is labelled in both files")
+        return
+    x, y = [a[k] for k in both], [b[k] for k in both]
+    same = sum(i == j for i, j in zip(x, y))
+    print(f"sentences labelled by both: {len(both)} (from {len({q for q, _ in both})} questions)")
+    print(f"raw agreement: {100 * same / len(both):.1f}%   Cohen's kappa: {cohen_kappa_score(x, y):.3f}")
+    print("disagreements (worth discussing and fixing before scoring):")
+    for k, i, j in zip(both, x, y):
+        if i != j:
+            print(f"  q{k[0]}  {i} vs {j}  {k[1]}")
 
 
 def main():
@@ -108,15 +179,21 @@ def main():
     sub = p.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
     r.add_argument("--n", type=int, default=50, help="answerable questions to sample")
+    r.add_argument("--n-numeric", type=int, default=25, help="number-heavy questions to sample")
     r.add_argument("--out", default="results/chatbot_eval.csv")
     r.add_argument("--config", help="verifier config JSON (default: HHEM, threshold 0.5)")
     r.add_argument("--policy", choices=["highlight", "remove"], default="highlight")
     r.add_argument("--seed", type=int, default=0)
     s = sub.add_parser("score")
     s.add_argument("path")
+    g = sub.add_parser("agree")
+    g.add_argument("path_a")
+    g.add_argument("path_b")
     a = p.parse_args()
     if a.cmd == "run":
-        run(a.n, a.out, a.config, a.policy, a.seed)
+        run(a.n, a.n_numeric, a.out, a.config, a.policy, a.seed)
+    elif a.cmd == "agree":
+        agree(a.path_a, a.path_b)
     else:
         score(a.path)
 

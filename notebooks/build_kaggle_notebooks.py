@@ -35,8 +35,8 @@ def setup_cells(extra_pip=""):
 def baselines_notebook():
     return [
         md("# Step 1–2 check: baselines on LLM-AggreFact\n\n"
-           "Runs HHEM-2.1-open and three MiniCheck models through the `halludet` harness "
-           "(no extra chunking, so the numbers are comparable with the leaderboard). "
+           "Runs HHEM-2.1-open, three MiniCheck models, LettuceDetect and a 4-bit LLM judge through "
+           "the `halludet` harness (no extra chunking, so the numbers are comparable with the leaderboard). "
            "**Gate:** each model's mean balanced accuracy should be within about 1 point of "
            "https://llm-aggrefact.github.io. If not, the harness has a bug.\n\n"
            "Scores are cached in `/kaggle/working/scores`, so a crashed run resumes."),
@@ -73,10 +73,26 @@ def baselines_notebook():
              "run(lambda: MiniCheckScorer('roberta-large'))"),
         code("run(lambda: MiniCheckScorer('deberta-v3-large'))"),
         code("run(lambda: MiniCheckScorer('flan-t5-large'))"),
-        md("## Summary\nDownload `baselines_v0.zip` from the Output panel."),
-        code("for name, r in results.items():\n"
-             "    print(f\"{name:<28} dev-tuned {r['mean_balanced_accuracy']:.3f}   \"\n"
-             "          f\"@0.5 {r['mean_balanced_accuracy_at_0.5']:.3f}   \"\n"
+        md("## LettuceDetect\nTrained on RAGTruth, so only its non-RAGTruth datasets are a fair "
+           "comparison (the summary below excludes RAGTruth for it). Sentence score = one minus "
+           "the highest hallucination probability of any token."),
+        code("!pip install -q lettucedetect\n"
+             "from halludet.scorers.lettuce import LettuceScorer\n"
+             "run(LettuceScorer)"),
+        md("## LLM judge: Qwen2.5-7B-Instruct, 4-bit\nP(\"Yes\") for \"Is the claim supported?\". "
+           "Quantisation shifts the probabilities, so tables say \"4bit\". This is the slowest run "
+           "(several GPU-hours over dev + test). It resumes from `/kaggle/working/scores` only "
+           "once a whole split has finished, so run it in a session of its own and keep the output."),
+        code("!pip install -q bitsandbytes\n"
+             "from halludet.scorers.llm_judge import LLMJudgeScorer\n"
+             "run(LLMJudgeScorer)"),
+        md("## Summary\n`no-RAGTruth` averages over the other datasets: the fair column for "
+           "LettuceDetect and for our fine-tuned model. Download `baselines_v0.zip` from the Output panel."),
+        code("import numpy as np\n"
+             "for name, r in results.items():\n"
+             "    no_rt = np.mean([m['balanced_accuracy'] for s, m in r['per_source'].items() if s != 'RAGTruth'])\n"
+             "    print(f\"{name:<34} dev-tuned {r['mean_balanced_accuracy']:.3f}   \"\n"
+             "          f\"no-RAGTruth {no_rt:.3f}   @0.5 {r['mean_balanced_accuracy_at_0.5']:.3f}   \"\n"
              "          f\"{1000 * r['seconds_per_claim']:.1f} ms/claim\")"),
         code("!cd /kaggle/working && zip -qr baselines_v0.zip results scores && ls -lh baselines_v0.zip"),
     ]
@@ -91,7 +107,11 @@ def training_notebook():
            "on LLM-AggreFact (RAGTruth subset excluded, since we trained on RAGTruth).\n"
            "4. Calibrate it and download `verifier.zip` (model + config) for the local app.\n\n"
            "**Stop rule from the plan:** if the fine-tuned model doesn't beat the best baseline by "
-           "more than seed-to-seed variation, keep the baseline in the app and report that honestly."),
+           "more than seed-to-seed variation, keep the baseline in the app and report that honestly.\n\n"
+           "**Judge it on LLM-AggreFact (section 4), not RAGTruth.** A model that reads only the claim "
+           "and never the sources scores 0.68 on RAGTruth test sentences (mostly Data2txt wording such "
+           "as \"romantic atmosphere\" or \"free wifi\"), but 0.53 on AggreFact. Part of any RAGTruth "
+           "gain can come from that shortcut; AggreFact can't reward it."),
         *setup_cells(),
         md("## 1. Training data"),
         code("!mkdir -p data/ragtruth && cd data/ragtruth && "
@@ -101,15 +121,32 @@ def training_notebook():
         md("## 2. Fine-tune\nIf the loss becomes NaN, add `--no-fp16`. For the seed-variance check, "
            "rerun with `--seed 1` and `--seed 2` into different `--out` folders."),
         code("!python scripts/train.py --out models/verifier-base --epochs 2 --batch-size 16"),
+        md("### 2b. Seed variance and the synthetic-data ablation (about 1 hour each)\n"
+           "The stop rule needs these: two more seeds, and the same model trained without the "
+           "hard negatives. Kaggle sessions stop after 12 hours, so if quota or time is short, "
+           "run them in a later session (rerun section 1 first) and keep `models/` in the output."),
+        code("!python scripts/train.py --out models/verifier-base-s1 --epochs 2 --batch-size 16 --seed 1\n"
+             "!python scripts/train.py --out models/verifier-base-s2 --epochs 2 --batch-size 16 --seed 2"),
+        code("!python scripts/build_training_data.py --neg-ratio 0 --out data/train-nosyn\n"
+             "!python scripts/train.py --data data/train-nosyn --out models/verifier-base-nosyn --epochs 2 --batch-size 16"),
         md("## 3. Evaluate on RAGTruth test sentences\nSame chunking for every model. The error "
            "breakdown shows which claim types each model misses."),
         code("!python scripts/evaluate.py --scorer models/verifier-base --data ragtruth"),
         code("!python scripts/evaluate.py --scorer hhem --data ragtruth"),
         code("!python scripts/evaluate.py --scorer nli --data ragtruth"),
+        code("# Reference row: reads the claim only. A detector has to beat this to show it uses the sources.\n"
+             "!python scripts/evaluate.py --scorer claim-only --data ragtruth"),
         md("## 4. Evaluate on LLM-AggreFact (without its RAGTruth subset)\n"
-           "`--top-k 5` bounds the cost on very long documents."),
+           "The main comparison. `--top-k 5` bounds the cost on very long documents."),
         code("!python scripts/evaluate.py --scorer models/verifier-base --data aggrefact --exclude-ragtruth --top-k 5"),
         code("!python scripts/evaluate.py --scorer hhem --data aggrefact --exclude-ragtruth --top-k 5"),
+        code("!python scripts/evaluate.py --scorer claim-only --data aggrefact --exclude-ragtruth"),
+        code("# Only if you ran 2b: the other seeds and the no-synthetic model, on both datasets.\n"
+             "import os\n"
+             "for m in ['verifier-base-s1', 'verifier-base-s2', 'verifier-base-nosyn']:\n"
+             "    if os.path.isdir(f'models/{m}'):\n"
+             "        !python scripts/evaluate.py --scorer models/{m} --data ragtruth\n"
+             "        !python scripts/evaluate.py --scorer models/{m} --data aggrefact --exclude-ragtruth --top-k 5"),
         md("## 5. Calibrate and package\nThe config's `scorer` path is relative, so unzip "
            "`verifier.zip` in the project root and run `python app.py --config configs/verifier.json`."),
         code("!python scripts/calibrate.py --scorer models/verifier-base --out configs/verifier.json"),

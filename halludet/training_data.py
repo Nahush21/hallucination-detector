@@ -14,10 +14,10 @@ from pathlib import Path
 from .eval.datasets import ragtruth_document
 from .eval.schema import Example
 from .scorers.chunked import top_chunks
-from .text import chunk_words, sentence_spans
+from .text import chunk_text, sentence_spans
 
 
-def ragtruth_sentences(response_rows, source_rows, split, chunk_size=250, overlap=60):
+def ragtruth_sentences(response_rows, source_rows, split, chunk_size=400, overlap=128):
     """A sentence is unsupported if it overlaps any labelled hallucination span."""
     sources = {r["source_id"]: r for r in source_rows}
     examples, docs = [], {}
@@ -26,7 +26,7 @@ def ragtruth_sentences(response_rows, source_rows, split, chunk_size=250, overla
             continue
         doc_id = row["source_id"]
         docs[doc_id] = ragtruth_document(sources[doc_id])
-        chunks = chunk_words(docs[doc_id], chunk_size, overlap)
+        chunks = chunk_text(docs[doc_id], chunk_size, overlap)
         spans = [(l["start"], l["end"]) for l in row["labels"]]
         for start, end, sent in sentence_spans(row["response"]):
             if len(sent.split()) < 3:

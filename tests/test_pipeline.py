@@ -7,7 +7,9 @@ from halludet.calibration import apply_temperature, fit_temperature, threshold_f
 from halludet.errors import error_breakdown, tag_claim
 from halludet.eval.schema import Example
 from halludet.scorers.chunked import ChunkedScorer
-from halludet.text import chunk_words, split_sentences
+from halludet.scorers.lettuce import support_from_tokens
+from halludet.scorers.llm_judge import yes_probability
+from halludet.text import chunk_text, split_sentences, word_token_counts
 from halludet.training_data import (balance, change_number, flip_negation, hard_negatives,
                                     ragtruth_sentences, split_by_doc)
 from halludet.verifier import Verifier, VerifierConfig
@@ -31,11 +33,12 @@ def test_split_sentences_handles_abbreviations_decimals_and_markdown():
     assert split_sentences(answer) == ["Dr. Smith paid 3.5% more, e.g. on rent.", "It rose in 2021."]
 
 
-def test_chunks_cover_every_word():
-    words = [f"w{i}" for i in range(1000)]
-    chunks = chunk_words(" ".join(words), size=250, overlap=60)
+def test_chunks_cover_every_word_and_fit_the_token_budget():
+    words = [f"w{i}" for i in range(1000)] + ['{"name":"Café","stars":4.5,"wifi":"free"}'] * 50
+    chunks = chunk_text(" ".join(words), size=400, overlap=128)
     assert set(words) == {w for c in chunks for w in c.split()}
-    assert all(len(c.split()) <= 250 for c in chunks)
+    assert all(sum(word_token_counts(c.split())) <= 400 for c in chunks)
+    assert len(chunks) > 1 and chunk_text("") == [""]
 
 
 def test_chunked_scorer_finds_support_in_a_late_chunk():
@@ -43,6 +46,29 @@ def test_chunked_scorer_finds_support_in_a_late_chunk():
     scores, evidence = ChunkedScorer(WordOverlapScorer()).score_with_evidence([doc], ["the bridge opened in 1932"])
     assert scores[0] == pytest.approx(1.0)
     assert "1932" in evidence[0]
+
+
+def test_top2_aggregate_averages_the_two_best_chunks():
+    doc = " ".join(["filler"] * 600) + " the bridge opened in 1932 " + " ".join(["filler"] * 100)
+    claim = ["the bridge opened in 1932"]
+    ranked = ChunkedScorer(WordOverlapScorer()).chunk_scores([doc], claim)[0]
+    top2 = ChunkedScorer(WordOverlapScorer(), aggregate="top2")
+    assert top2.score([doc], claim)[0] == pytest.approx((ranked[0][0] + ranked[1][0]) / 2)
+    assert top2.name.endswith("-top2")
+
+
+def test_lettuce_sentence_score_is_one_minus_the_worst_token():
+    tokens = [{"token": "Paris", "pred": 0, "prob": 0.1}, {"token": "1999", "pred": 1, "prob": 0.9}]
+    assert support_from_tokens(tokens) == pytest.approx(0.1)
+    assert support_from_tokens([]) == 1.0
+
+
+def test_judge_yes_probability_sums_answer_spellings():
+    logits = np.full((2, 6), -10.0)
+    logits[0, [0, 1]] = 2.0          # "Yes" and " Yes" both likely
+    logits[1, 2] = 3.0               # "No"
+    p = yes_probability(logits, yes_ids=[0, 1], no_ids=[2, 3])
+    assert p[0] > 0.99 and p[1] < 0.01
 
 
 def test_verifier_flags_only_the_unsupported_sentence():

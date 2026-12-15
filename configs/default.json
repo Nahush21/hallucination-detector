@@ -2,7 +2,7 @@
   "scorer": "hhem",
   "threshold": 0.5,
   "temperature": 1.0,
-  "chunk_size": 250,
-  "overlap": 60,
+  "chunk_size": 400,
+  "overlap": 128,
   "top_k": 3
 }

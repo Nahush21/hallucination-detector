@@ -4,6 +4,7 @@ Thresholds are tuned per source dataset on dev and applied unchanged to test,
 following the LLM-AggreFact protocol. Each run is saved as JSON with the git
 commit, scorer name and seed so results stay reproducible.
 """
+import hashlib
 import json
 import subprocess
 import time
@@ -42,16 +43,26 @@ def score_examples(scorer, examples, batch_size=None):
     return scores, seconds_per_claim
 
 
+def fingerprint(examples):
+    """Changes whenever any document, claim or label changes, so a rebuilt dataset of
+    the same size never reuses stale scores."""
+    h = hashlib.sha256()
+    for e in examples:
+        h.update(f"{e.document}\x00{e.claim}\x00{e.label}\x01".encode())
+    return h.hexdigest()
+
+
 def cached_scores(scorer, examples, path):
     """Scores are expensive on large sets; keep them so metrics can be recomputed for free."""
     path = Path(path)
+    key = fingerprint(examples)
     if path.exists():
         cached = np.load(path)
-        if len(cached["scores"]) == len(examples):
+        if "fingerprint" in cached and str(cached["fingerprint"]) == key:
             return cached["scores"], float(cached["seconds_per_claim"])
     scores, sec = score_examples(scorer, examples)
     path.parent.mkdir(parents=True, exist_ok=True)
-    np.savez(path, scores=scores, seconds_per_claim=sec)
+    np.savez(path, scores=scores, seconds_per_claim=sec, fingerprint=key)
     return scores, sec
 
 

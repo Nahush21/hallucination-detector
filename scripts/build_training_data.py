@@ -14,6 +14,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import balanced_accuracy_score
 
 from halludet.eval.datasets import _read_jsonl
+from halludet.scorers.base import ClaimOnlyScorer
 from halludet.training_data import (balance, describe, hard_negatives, ragtruth_sentences,
                                     split_by_doc, write_jsonl)
 
@@ -24,6 +25,14 @@ def length_only_check(train, dev):
     y = lambda rows: np.array([r["label"] for r in rows])
     clf = LogisticRegression().fit(x(train), y(train))
     return balanced_accuracy_score(y(dev), clf.predict(x(dev)))
+
+
+def claim_only_check(train, dev):
+    """If the claim's wording alone (no premise) predicts the label, the data has a style
+    shortcut, e.g. RAGTruth hallucinations or our hard negatives read differently."""
+    scorer = ClaimOnlyScorer([r["claim"] for r in train], [r["label"] for r in train])
+    pred = scorer.score(None, [r["claim"] for r in dev]) >= 0.5
+    return balanced_accuracy_score([r["label"] for r in dev], pred)
 
 
 def main():
@@ -55,6 +64,8 @@ def main():
     print("test: ", describe(test))
     print(f"documents shared between train and test: {len(leaked)} (must be 0)")
     print(f"length-only balanced accuracy on dev: {length_only_check(train, dev):.3f} (near 0.5 is good)")
+    print(f"claim-only TF-IDF balanced accuracy on dev: {claim_only_check(train, dev):.3f} "
+          "(near 0.5 is good; well above means the wording gives the label away)")
 
 
 if __name__ == "__main__":

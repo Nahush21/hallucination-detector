@@ -24,6 +24,8 @@ def main():
     p.add_argument("--target-precision", type=float, default=0.8,
                    help="how often a flagged sentence should really be unsupported")
     p.add_argument("--top-k", type=int, default=3)
+    p.add_argument("--aggregate", choices=["max", "top2"], default="max",
+                   help="combine chunk scores by max or by the mean of the two best")
     p.add_argument("--limit", type=int)
     p.add_argument("--out", default="configs/verifier.json")
     a = p.parse_args()
@@ -33,7 +35,7 @@ def main():
     if a.limit:
         dev = random.Random(0).sample(dev, min(a.limit, len(dev)))
 
-    config = VerifierConfig(scorer=a.scorer, top_k=a.top_k)
+    config = VerifierConfig(scorer=a.scorer, top_k=a.top_k, aggregate=a.aggregate)
     raw, _ = score_examples(Verifier(config).scorer, dev)
     labels = [e.label for e in dev]
 
